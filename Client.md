@@ -50,4 +50,4 @@ if err != nil {
 
 ## Okay, I have a client. What do I do now?
 
-You might want to visit the page about [services]()
+You might want to visit the page about [services](/olivere/elastic/wiki/Services)
