@@ -1,6 +1,6 @@
 **Elastic** is an [Elasticsearch](http://www.elasticsearch.org/) client for the [Go](http://golang.org/) programming language. It helps you manage full text indices, index documents, and search them.
 
-**WARNING**: This wiki describes the upcoming version of Elastic, currently in beta testing in [this branch](https://github.com/olivere/elastic/tree/client-refactoring/). You can help beta-testing by switching to that branch, test, and report errors. Thank you.
+**WARNING**: This wiki describes the upcoming version of Elastic, currently in beta testing in [this branch](https://github.com/olivere/elastic/tree/client-refactoring/). You can help beta-testing by switching to that branch and [report issues](/olivere/elastic/issues). Thank you.
 
 ## Table of Contents
 
