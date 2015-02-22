@@ -1,4 +1,4 @@
-We have a few guiding principles about Elastic. Those are not set in stone, but provide general guidance.
+Elastic has a few guiding principles. Those are not set in stone, but provide general guidance.
 
 1. Elasticsearch has many many features, roughly 100 endpoints and 600 JSON structures at the time of writing this. In Elastic, they are implemented as required with a preference for search/indexing instead of administration. However, Elastic might not implement and support all of them. Forgive me.
 2. I love pull requests. I really do. However, please read the [contribution guidelines](https://github.com/olivere/elastic/blob/master/CONTRIBUTING.md) first. When implementing an API endpoint, make it complete, and provide tests.
