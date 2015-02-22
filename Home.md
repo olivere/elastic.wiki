@@ -5,5 +5,9 @@
 * [Status](/olivere/elastic/wiki/Status)
 * [Philosophy](/olivere/elastic/wiki/Philosophy)
 * [Client](/olivere/elastic/wiki/Client)
+  * [Sniffing](/olivere/elastic/wiki/Sniffing)
+  * [Health check](/olivere/elastic/wiki/Healthcheck)
+  * [Requests](/olivere/elastic/wiki/Requests)
+  * [Logging](/olivere/elastic/wiki/Logging)
+  * [Tracing](/olivere/elastic/wiki/Tracing)
 * [Services](/olivere/elastic/wiki/Services)
-
