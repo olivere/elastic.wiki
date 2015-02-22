@@ -4,6 +4,7 @@
 
 ## Table of Contents
 
+* [Changes](/olivere/elastic/wiki/Changes)
 * [Status](/olivere/elastic/wiki/Status)
 * [Philosophy](/olivere/elastic/wiki/Philosophy)
 * [Client](/olivere/elastic/wiki/Client)
