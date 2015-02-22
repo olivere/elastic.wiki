@@ -13,4 +13,5 @@
   * [Requests](/olivere/elastic/wiki/Requests)
   * [Logging](/olivere/elastic/wiki/Logging)
   * [Tracing](/olivere/elastic/wiki/Tracing)
+  * [Decoder](/olivere/elastic/wiki/Decoder)
 * [Services](/olivere/elastic/wiki/Services)
