@@ -10,7 +10,7 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ### Version 1
 
-We're using [gopkg.in](http://gokpg.in/) for targeting different versions. If you want to continue using Elastic version 1, first go-get the package:
+We're using [gopkg.in](http://gokpg.in/) to target different versions. If you want to continue using Elastic version 1, first go-get the package:
 
 ```sh
 $ go get -u gopkg.in/olivere/elastic.v1
