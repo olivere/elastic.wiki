@@ -22,7 +22,8 @@ if !exists {
 * [ElasticsearchVersion](/olivere/elastic/wiki/ElasticsearchVersion)
 * [Index a document](/olivere/elastic/wiki/Index)
 * [Get a document](/olivere/elastic/wiki/Get)
+* [Flush](/olivere/elastic/wiki/Flush)
+* [Search](/olivere/elastic/wiki/Search)
 
-_I'm sorry, I'm still working on this..._
 
  
