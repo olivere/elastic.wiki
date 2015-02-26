@@ -22,6 +22,8 @@ Use the following import path in your Go code:
 import "gopkg.in/olivere/elastic.v1"
 ```
 
+I will continue making bugfixes for version 1. New features will be available in the most recent version only.
+
 ### Version 2
 
 Elastic version 2 will be available at `gopkg.in/olivere/elastic.v2` once it's ready.
