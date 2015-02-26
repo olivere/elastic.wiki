@@ -1,4 +1,4 @@
-Elastic enables you to use your own decoder for deserializing JSON data as received from Elasticsearch. Use `client.SetDecoder(...)` to implement your own.
+Elastic enables you to use your own decoder for deserializing JSON data as received from Elasticsearch. Set your own decoder when creating a new client via `elastic.SetDecoder(...)`.
 
 Here is an example:
 
@@ -15,5 +15,5 @@ func (d *CountingDecoder) Decode(data []byte, v interface{}) error {
 } 
 
 ...
-client.SetDecoder(&CountingDecoder{})
+client, err := elastic.NewClient(elastic.SetDecoder(&CountingDecoder{}))
 ```
