@@ -13,7 +13,7 @@ That's very simple. Let's assume you have a) Elasticsearch installed and running
 import (
   "net/http"
 
-  "github.com/olivere/elastic"  // or "gopkg.in/olivere/elastic.v2"
+  "github.com/olivere/elastic"
 )
 
 ...
