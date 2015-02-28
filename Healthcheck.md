@@ -1,4 +1,4 @@
-Health checks are procedures run periodically in every [client](/olivere/elastic/wiki/Client). The purpose of a health check is to identify dead nodes/connections or bring them back to life after some downtime.
+A health check is a procedure run periodically in every [client](/olivere/elastic/wiki/Client). The purpose of a health check is to identify dead nodes/connections or bring them back to life after downtime.
 
 By default, health checks are run every 60 seconds. However, you can set a different interval via `elastic.SetHealthcheckInterval(...)` when creating a new client.
 
