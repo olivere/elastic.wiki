@@ -6,7 +6,7 @@ First, `PerformRequest` picks a node/connection for your request. This happens i
 
 ## What happens when a request fails?
 
-Assume one of your nodes goes down in the middle of a request: The HTTP request will fail. If you configured Elastic to use retries, it just tries again, on a different node. If there is no other node available, there's nothing Elastic can do: Your request will fail and you should be prepared for that. In fact: _You should be prepared for errors at any time!_ The service call will return error `ErrNoClient` in that case.
+Assume one of your nodes goes down in the middle of a request: The HTTP request will fail. If you configured Elastic to use retries, it just tries again, on a different node. If there is no other node available, there's nothing Elastic can do: Your request will fail and you should be prepared for that. In fact: _You should be prepared for errors at any time!_ The service call will return `ErrNoClient` in that case.
 
 Notice that Elastic will automatically mark nodes as "dead" when they fail after the configured number of retries. Elastic will not use "dead" connections in subsequent requests. However, it will eventually mark them as "alive" in a [health check](/olivere/elastic/wiki/Healthcheck).
 
