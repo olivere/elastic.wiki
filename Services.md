@@ -25,6 +25,7 @@ if !exists {
 * [Update documents](/olivere/elastic/wiki/Update)
 * [Flush](/olivere/elastic/wiki/Flush)
 * [Search](/olivere/elastic/wiki/Search)
+* [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
 
 
  
