@@ -28,7 +28,7 @@ $ curl -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
 
 You see that it returns a map with the node ID as its key, and the HTTP (or HTTPS) address to connect to the given node. Elastic will now happily use the results of this call to update its internal list of nodes/connections.
 
-This sniffing process happens periodically (every 15 minutes by default). This ensures that Elastic always has an up-to-date list of nodes in your cluster. When a node in your cluster goes down, or you add a new node to your cluster, Elastic happily picks it up and uses it. You can control the sniffing interval with `SetSnifferInterval(...)` ([see `setting up a new client`](/olivere/elastic/wiki/Client).
+This sniffing process happens periodically (every 15 minutes by default). This ensures that Elastic always has an up-to-date list of nodes in your cluster. When a node in your cluster goes down, or you add a new node to your cluster, Elastic happily picks it up and uses it. You can control the sniffing interval with `SetSnifferInterval(...)` (see [client configuration settings](/olivere/elastic/wiki/Client#what-configuration-settings-can-i-use).
 
 When sniffing the cluster fails as you create the new client, an error is returned: Elastic might have a problem to find any suitable node in your cluster. In subsequent sniffing processes, the sniffer might you fail silently (it [logs failures](/olivere/elastic/wiki/Logging) of course).
 
