@@ -1,18 +1,17 @@
-For advanced scenarios, you can provide your own [`http.Client`](http://golang.org/pkg/net/http/#Client) / [`http.Transport`](http://golang.org/pkg/net/http/#Transport). You need to create your own `http.Client`, set its `Transport` field, then configure the new client with `elastic.SetHttpClient(...)`. Here is an example that changes all `GET` requests to `POST`.
+For advanced scenarios, you can provide your own [`http.Client`](http://golang.org/pkg/net/http/#Client) / [`http.Transport`](http://golang.org/pkg/net/http/#Transport). You need to create your own `http.Client`, set its `Transport` field, then configure the new client with `elastic.SetHttpClient(...)`.
 
-**Warning** This changes ALL GET requests to POST requests, which is probably not what you want with Elasticsearch. It's here to illustrate an example!
+Here is an example that counts requests.
 
 ```go
-// GetToPostTransport will change all GET requests to POST.
-type GetToPostTransport struct {
-	next http.RoundTripper  // next round-tripper (use http.DefaultTransport if nil)
+// CountingTransport will count requests.
+type CountingTransport struct {
+        N    int64              // number of requests passing this transport
+	next http.RoundTripper  // next round-tripper or http.DefaultTransport if nil
 }
 
-// RoundTrip implements a transport that will change all GET requests to POST.
-func (tr *GetToPostTransport) RoundTrip(r *http.Request) (*http.Response, error) {
-        if r.Method == "GET" {
-                r.Method = "POST"
-        }
+// RoundTrip implements a transport that will count requests.
+func (tr *CountingTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+        atomic. AddInt64(&tr.N, 1)
 	if tr.next != nil {
 		return tr.next.RoundTrip(r)
 	}
@@ -20,6 +19,6 @@ func (tr *GetToPostTransport) RoundTrip(r *http.Request) (*http.Response, error)
 }
 
 ...
-myHttpClient := &http.Client{Transport: &GetToPostTransport{}}
+myHttpClient := &http.Client{Transport: &CountingTransport{}}
 client, err := elastic.NewClient(elastic.SetHttpClient(myHttpClient))
 ```
