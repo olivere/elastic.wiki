@@ -1,4 +1,4 @@
-For advanced scenarios, you can provide your own `http.Client` / `http.Transport`. You need to create your own `http.Client`, set its `http.Transport`, then configure the new client with `elastic.SetHttpClient(...)`. Here is an example that changes all `GET` requests to `POST`.
+For advanced scenarios, you can provide your own [`http.Client`](http://golang.org/pkg/net/http/#Client) / [`http.Transport`](http://golang.org/pkg/net/http/#Transport). You need to create your own `http.Client`, set its `Transport` field, then configure the new client with `elastic.SetHttpClient(...)`. Here is an example that changes all `GET` requests to `POST`.
 
 ```go
 // GetToPostTransport will change all GET requests to POST.
