@@ -18,6 +18,6 @@ func (tr *GetToPostTransport) RoundTrip(r *http.Request) (*http.Response, error)
 }
 
 ...
-myHttpClient := &http.Client{Transport: GetToPostTransport{}}
+myHttpClient := &http.Client{Transport: &GetToPostTransport{}}
 client, err := elastic.NewClient(elastic.SetHttpClient(myHttpClient))
 ```
