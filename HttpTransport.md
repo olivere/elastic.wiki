@@ -3,7 +3,7 @@ For advanced scenarios, you can provide your own `http.Client` / `http.Transport
 ```go
 // GetToPostTransport will change all GET requests to POST.
 type GetToPostTransport struct {
-	next http.RoundTripper                           // next round-tripper (use http.DefaultTransport if nil)
+	next http.RoundTripper  // next round-tripper (use http.DefaultTransport if nil)
 }
 
 // RoundTrip implements a transport that will change all GET requests to POST.
