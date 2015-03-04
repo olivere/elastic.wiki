@@ -20,6 +20,7 @@ if !exists {
 * [IndexExists](/olivere/elastic/wiki/IndexExists)
 * [Ping](/olivere/elastic/wiki/Ping)
 * [ElasticsearchVersion](/olivere/elastic/wiki/ElasticsearchVersion)
+* [IndexNames](/olivere/elastic/wiki/IndexNames)
 * [Index a document](/olivere/elastic/wiki/Index)
 * [Get a document](/olivere/elastic/wiki/Get)
 * [Update documents](/olivere/elastic/wiki/Update)
