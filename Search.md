@@ -1,5 +1,7 @@
 The `Search` service allows to search for documents. There are many types of queries, filters, facets, aggregations etc. you can use here.
 
+Iterating through the search results can be either done with full control or with `Each`, a convenience function.
+
 ```go
 // Search with a term query
 termQuery := elastic.NewTermQuery("user", "olivere")
@@ -20,7 +22,20 @@ if err != nil {
 // and all kinds of other information from Elasticsearch.
 fmt.Printf("Query took %d milliseconds\n", searchResult.TookInMillis)
 
-// Number of hits
+// Each is a convenience function that iterates over hits in a search result.
+// It makes sure you don't need to check for nil values in the response.
+// However, it ignores errors in serialization. If you want full control
+// over the process, see below.
+var ttyp Tweet
+for _, item := range searchResult.Each(reflect.TypeOf(ttyp)) {
+    t := item.(Tweet)
+    fmt.Printf("Tweet by %s: %s\n", t.User, t.Message)
+}
+
+// TotalHits is another convenience function that works even when something goes wrong.
+fmt.Printf("Found a total of %d tweets\n", searchResult.TotalHits())
+
+// Here's how you iterate through the search results with full control over each step.
 if searchResult.Hits != nil {
     fmt.Printf("Found a total of %d tweets\n", searchResult.Hits.TotalHits)
 
