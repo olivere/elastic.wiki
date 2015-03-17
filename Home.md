@@ -16,4 +16,5 @@ If you want to continue to use Elastic version 1, [here's how](/olivere/elastic/
   * [Logging](/olivere/elastic/wiki/Logging)
   * [Decoder](/olivere/elastic/wiki/Decoder)
   * [HTTP Transport](/olivere/elastic/wiki/HttpTransport), e.g. for authentication
+* [Errors](/olivere/elastic/wiki/Errors)
 * [Services](/olivere/elastic/wiki/Services)
