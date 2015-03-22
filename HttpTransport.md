@@ -28,16 +28,12 @@ Here is an example of using HTTP Basic Authentication in your communication:
 ```go
 // BasicAuthTransport 
 type BasicAuthTransport struct {
-  next     http.TransportTripper
   username string
   password string
 }
 
 func (tr *BasicAuthTransport) RoundTrip(r *http.Request) (*http.Response, error) {
-  r.SetBasicAuth(t.username, t.password)
-  if tr.next != nil {
-    return tr.next.RoundTrip(r)
-  }
+  r.SetBasicAuth(tr.username, tr.password)
   return http.DefaultTransport.RoundTrip(r)
 }
 
