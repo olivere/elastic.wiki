@@ -16,4 +16,5 @@ This wiki describes version 2 of Elastic. If you find any issues, [please report
   * [HTTP Transport](/olivere/elastic/wiki/HttpTransport), e.g. for authentication
 * [Errors](/olivere/elastic/wiki/Errors)
 * [Services](/olivere/elastic/wiki/Services)
+* [Reindexer](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
