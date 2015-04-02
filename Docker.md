@@ -8,7 +8,7 @@ If you are running Elasticsearch inside a [Docker container](https://registry.hu
 > The `network.host` setting is a simple setting to automatically set both `network.bind_host` and
 > `network.publish_host` to the same host value.
 
-If you don't configure your Elasticsearch inside Docker, the sniffing process won't work. You can either disable sniffing, or configure the network settings correctly.
+If you don't configure your Elasticsearch inside Docker, the sniffing process won't work. You can either disable sniffing, or configure the network settings.
 
 Here's a step-by-step guide from a user that got it to work on a Mac ([#57](/olivere/elastic/issues/57)):
 
