@@ -57,9 +57,12 @@ Elastic comes with the following configuration settings:
 * `SetHttpClient(*http.Client)` allows you to configure your own `http.Client` and/or `http.Transport` (default is `http.DefaultClient`).
 * `SetURL(...string)` allows you to specify which URLs to connect to (default is `http://127.0.0.1:9200`).
 * `SetSniff(bool)` allows you to specify whether Elastic should sniff the cluster periodically (default is `true`).
+* `SetSnifferTimeout(time.Duration)` is the time before Elastic times out on sniffing nodes (default is 2 seconds).
+* `SetSnifferTimeoutStartup(time.Duration)` is the sniffing timeout used while creating a new client. It is typically larger than sniffer timeout and proved to help on slow startup (default is 5 seconds).
 * `SetSnifferInterval(time.Duration)` allows you to specify the interval between two sniffer processes (default is 15 minutes).
-* `SetSnifferTimeout(time.Duration)` is the time before Elastic times out on sniffing nodes (default is 1 second).
 * `SetHealthcheck(bool)` allows you to specify whether Elastic will perform health checks by trying to connect to its nodes periodically (default is `true`).
+* `SetHealthcheckTimeout(time.Duration)` is the timeout for health checks (default is 1 second).
+* `SetHealthcheckTimeoutStartup(time.Duration)` is the health check timeout used while creating a new client. It is typically larger than health check timeout and might help on slow startup (default is 5 seconds).
 * `SetHealthcheckInterval(time.Duration)` specifies the interval between two health checks (default is 60 seconds).
 * `SetMaxRetries(int)` specifies the maximum number of retries for a single HTTP request before giving up (default is 0). If you set it to zero, there will be no retries.
 * `SetDecoder(elastic.Decoder)` allows you to set your own decoder for JSON messages from Elasticsearch (default is `&elastic.DefaultDecoder{}`).
