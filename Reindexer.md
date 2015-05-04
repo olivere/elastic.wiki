@@ -39,7 +39,7 @@ copyWithTTL := func(hit *elastic.SearchHit, bulkService *elastic.BulkService) er
 	if err := json.Unmarshal(*hit.Source, &source); err != nil {
 		return err
 	}
-	req := elastic.NewBulkIndexRequest().Index(testIndexName2).Type(hit.Type).Id(hit.Id).Doc(source)
+	req := elastic.NewBulkIndexRequest().Index(targetIndexName).Type(hit.Type).Id(hit.Id).Doc(source)
 	if ttl, ok := hit.Fields["_ttl"].(float64); ok {
 		req.Ttl(int64(ttl))
 	}
@@ -47,7 +47,7 @@ copyWithTTL := func(hit *elastic.SearchHit, bulkService *elastic.BulkService) er
 	return nil
 }
 
-r := NewReindexer(client, testIndexName, copyWithTTL).ScanFields("_source", "_ttl")
+r := NewReindexer(client, sourceIndexName, copyWithTTL).ScanFields("_source", "_ttl")
 ret, err := r.Do()
 if err != nil {
 	t.Fatal(err)
