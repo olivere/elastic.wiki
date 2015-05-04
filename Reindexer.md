@@ -30,7 +30,7 @@ Also, a scroll timeout can be specified with `Scroll(string)`, e.g. `Scroll("15m
 
 ### Transforming data while reindexing
 
-The Reindexer has become more versatile with [this PR](https://github.com/olivere/elastic/pull/71) (thanks to @nwolff). In fact, copying data from a source index to a target index is just a special case of the more general Reindexer.
+The Reindexer has become more versatile with [this PR](https://github.com/olivere/elastic/pull/71) (thanks to [@nwolff](https://github.com/nwolff)). In fact, copying data from a source index to a target index is just a special case of the more general Reindexer.
 
 If you use the Reindexer class directly (not via `client.Reindexer(...)`), you can pass a handler that will be called for each hit. Here's an example of how to use that to e.g. preserve the `_ttl` of each hit:
 
