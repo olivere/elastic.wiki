@@ -27,3 +27,50 @@ If you need to copy data from one cluster to another, create a second client for
 You can also specify the chunk size of bulk items sent to Elasticsearch with `BulkSize(int)`. The default is 500.
 
 Also, a scroll timeout can be specified with `Scroll(string)`, e.g. `Scroll("15m")`. The default is 5 minutes (5m).
+
+### Transforming data while reindexing
+
+The Reindexer has become more versatile with [this commit](). In fact, copying data from a source index to a target index is just a special case of the more general Reindexer.
+
+If you use the Reindexer class directly (not via `client.Reindexer(...)`), you can pass a handler that will be called for each hit. Here's an example of how to use that to e.g. preserve the `_ttl` of each hit:
+
+```go
+// Carries over the source item's ttl to the reindexed item
+copyWithTTL := func(hit *elastic.SearchHit, bulkService *elastic.BulkService) error {
+	source := make(map[string]interface{})
+	if err := json.Unmarshal(*hit.Source, &source); err != nil {
+		return err
+	}
+	req := elastic.NewBulkIndexRequest().Index(testIndexName2).Type(hit.Type).Id(hit.Id).Doc(source)
+	if ttl, ok := hit.Fields["_ttl"].(float64); ok {
+		req.Ttl(int64(ttl))
+	}
+	bulkService.Add(req)
+	return nil
+}
+
+r := NewReindexer(client, testIndexName, copyWithTTL).ScanFields("_source", "_ttl")
+ret, err := r.Do()
+if err != nil {
+	t.Fatal(err)
+}
+``` 
+
+### Moving data to a different cluster
+
+You can also use the Reindexer to copy data from one cluster to another. You do so by providing a different client for the target. This code will use the `sourceClient` to copy the `sourceIndexName` to the `targetIndexName`, using the `targetClient`.
+
+```go
+sourceClient, err := elastic.NewClient(elastic.SetURL("http://localhost:9200"))
+...
+targetClient, err := elastic.NewClient(elastic.SetURL("http://localhost:8200"))
+...
+r := elastic.NewReindexer(sourceClient, sourceIndexName, elastic.CopyToTargetIndex(targetIndexName))
+r = r.TargetClient(targetClient)
+ret, err := r.Do()
+if err != nil {
+	t.Fatal(err)
+}
+```
+
+More examples are available in [reindexer_test.go](https://github.com/olivere/elastic/blob/master/reindexer_test.go).
