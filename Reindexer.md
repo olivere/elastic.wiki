@@ -22,8 +22,6 @@ As you see in the example above, you can provide a progress callback function wi
 
 If you need more information about which bulk item requests exactly failed, use `StatsOnly(false)`. The result will then contain all failed items in `result.Errors` (`[]*elastic.BulkResponseItem`).
 
-If you need to copy data from one cluster to another, create a second client for the new cluster and set it with `TargetClient(*elastic.Client)`.
-
 You can also specify the chunk size of bulk items sent to Elasticsearch with `BulkSize(int)`. The default is 500.
 
 Also, a scroll timeout can be specified with `Scroll(string)`, e.g. `Scroll("15m")`. The default is 5 minutes (5m).
