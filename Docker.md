@@ -1,4 +1,4 @@
-If you are running Elasticsearch inside a [Docker container](https://registry.hub.docker.com/u/library/elasticsearch/), you need to make sure that Elasticsearch returns an IP address that is accessible from outside of the container. You can do that by specifying the `network.publish_host` (or `network.host`) setting, as [stated in the Elasticsearch documentation](http://www.elastic.co/guide/en/elasticsearch/reference/1.x/modules-network.html):
+If you are running Elasticsearch inside a [Docker container](https://registry.hub.docker.com/u/library/elasticsearch/), you need to make sure that Elasticsearch returns an IP address that is accessible from outside of the container. You can do that by specifying the `network.publish_host` (or `network.host`) setting, as [stated in the Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html):
 
 > The `network.publish_host` setting allows to control the host the node will publish itself within
 > the cluster so other nodes will be able to connect to it. Of course, this can’t be
