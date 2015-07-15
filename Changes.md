@@ -8,23 +8,42 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ## Versions
 
-### Current version
+**Notice that the master branch always refers to the latest version of Elastic. If you want to use stable versions of Elastic, you should use the packages released via [gopkg.in](https://gopkg.in).**
 
-The current version at the time of writing this is version 2. Development is done in the master branch.
+Here's the version matrix:
 
-### Version 1
+Elasticsearch version | Elastic version | Package URL
+----------------------|-----------------|------------
+2.x                   | 3.0             | *not published yet* ([source](https://github.com/olivere/elastic/tree/release-branch.v3))
+1.x                   | 2.0             | [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) ([source](https://github.com/olivere/elastic/tree/release-branch.v2) [doc](http://godoc.org/gopkg.in/olivere/elastic.v2))
+0.9-1.3               | 1.0             | [`gopkg.in/olivere/elastic.v1`](https://gopkg.in/olivere/elastic.v1) ([source](https://github.com/olivere/elastic/tree/release-branch.v1) [doc](http://godoc.org/gopkg.in/olivere/elastic.v1))
 
-If you cannot update and need to get version 1, here's how to do that. You can use [gopkg.in](http://gokpg.in/) to go-get version 1:
+**Example:**
+
+You have Elasticsearch 1.6.0 installed and want to use Elastic. As listed above, you should use Elastic 2.0. So you first install Elastic 2.0.
 
 ```sh
-$ go get -u gopkg.in/olivere/elastic.v1
+$ go get gopkg.in/olivere/elastic.v2
 ```
 
-Next, use the following import path in your Go code:
+Then you use it via the following import path:
 
 ```go
-import "gopkg.in/olivere/elastic.v1"
+import "gopkg.in/olivere/elastic.v2"
 ```
 
-I will continue making bugfixes for version 1. However, new features will be available in the most recent version only.
+### Version 3.0
 
+Elastic 3.0 targets Elasticsearch 2.x and is currently under [active development](https://github.com/olivere/elastic/tree/release-branch.v3). It is not published to gokpg yet.
+
+There are a lot of [breaking changes in Elasticsearch 2.0](https://www.elastic.co/guide/en/elasticsearch/reference/master/breaking-changes-2.0.html) and we will use this as an opportunity to [clean up and refactor Elastic as well](https://github.com/olivere/elastic/blob/release-branch.v3/CHANGELOG-3.0.md).
+
+### Version 2.0
+
+Elastic 2.0 targets Elasticsearch 1.x and published via [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2). It will be actively maintained in parallel to version 3.0.
+
+### Version 1.0
+
+Elastic 1.0 is deprecated. You should really update Elasticsearch and Elastic to a recent version.
+
+However, if you cannot update for some reason, don't worry. Version 1.0 is still available. All you need to do is go-get it and change your import path as described above.
