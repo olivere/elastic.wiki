@@ -10,6 +10,7 @@ This wiki describes version 2 of Elastic. If you find any issues, [please report
 * [Client](/olivere/elastic/wiki/Client)
   * [Sniffing](/olivere/elastic/wiki/Sniffing)
   * [Health check](/olivere/elastic/wiki/Healthcheck)
+  * [Connection problems](/olivere/elastic/wiki/Connection-Problems)
   * [Requests](/olivere/elastic/wiki/Requests)
   * [Logging](/olivere/elastic/wiki/Logging)
   * [Decoder](/olivere/elastic/wiki/Decoder)
