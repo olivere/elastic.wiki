@@ -50,6 +50,8 @@ if err != nil {
 }
 ```
 
+If you tried all of the things above but keep getting an error such as `No Elastic node is available`, see the [Connection Problems](/olivere/elastic/wiki/Connection_Problems) page for possible resolution.
+
 ## What configuration settings can I use?
 
 Elastic comes with the following configuration settings:
