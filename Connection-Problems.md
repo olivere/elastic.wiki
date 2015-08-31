@@ -36,6 +36,6 @@ $ curl -s -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
 }
 ```
 
-You can see that the `http_address` field contains the IP:port combination of the node. If you can curl this address from the server that Elastic runs on, there shouldn't be any connection problems.
+You can see that the `http_address` field contains the `IP:port` combination of the node. If you can curl this address from the server that Elastic runs on, there shouldn't be any connection problems.
 
 
