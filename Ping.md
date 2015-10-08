@@ -19,7 +19,7 @@ info, code, err := client.Ping().URL("<es-node-url>").Do()
 ...
 ```
 
-The reason for this special behavior are as follows: First, you typically use `Ping` to not only find your current cluster, but also other Elasticsearch instances as well. Second, you can specify many URLs for your cluster and Elastic happily does round-robin to load balance between the nodes. If you use many URLs, which one do you use by default for the `PingService`?
+The reason for this special behavior are as follows: First, you typically use `Ping` to not only find nodes in your current cluster, but also nodes outside your Elasticsearch cluster. Second, you can specify many URLs for your cluster and Elastic happily does round-robin to load balance between the nodes. If you use many URLs, which one do you use by default for the `PingService`? Third, pinging is for individual nodes, not for a cluster. Use the Cluster API, e.g. `ClusterState` or `ClusterHealth` to get information about your cluster (and its individual nodes).
 
 Anyway, just specify a URL with your Ping and you should be fine. :-)
 
