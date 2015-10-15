@@ -19,3 +19,4 @@ This wiki describes version 2 of Elastic. If you find any issues, [please report
 * [Services](/olivere/elastic/wiki/Services)
 * [Reindexer](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
+* [App Engine](/olivere/elastic/wiki/AppEngine)
