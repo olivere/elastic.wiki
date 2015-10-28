@@ -1,4 +1,4 @@
-We use Elastic in production for more since 2012. Although Elastic is quite stable from our experience, we don't have a stable API, and probably never will.
+We use Elastic in production for more since 2012. Although Elastic is stable we don't have a stable API (and probably never will).
 
 The reason for this is that Elasticsearch changes quite often and at a fast pace. At this moment we still focus on features, not on a stable API.
 
