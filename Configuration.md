@@ -1,4 +1,4 @@
-# What configuration settings can I use?
+# Configuration settings
 
 Elastic comes with the following configuration settings:
 
