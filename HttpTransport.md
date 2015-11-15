@@ -25,7 +25,9 @@ client, err := elastic.NewClient(elastic.SetHttpClient(myHttpClient))
 
 ## HTTP Basic Authentication
 
-Another example of using your own `http.Transport` is HTTP Basic Authentication. Notice that this is just an example. As HTTP Basic Authentication is a common use case, there is a `elastic.SetBasicAuth("username", "password")` option that you can use when setting up a new Client (see [docs](https://godoc.org/gopkg.in/olivere/elastic.v2#SetBasicAuth)). The `SetBasicAuth` options is available since 2.0.13. Anyway, here's how to do that with your own `http.Transport`:
+*Notice that this is just an example: You can use the [`SetBasicAuth` configuration setting](/olivere/elastic/wiki/Configuration) for this now.*
+
+Another example of using your own `http.Transport` is HTTP Basic Authentication. As HTTP Basic Authentication is a common use case, there is a `elastic.SetBasicAuth("username", "password")` option that you can use when setting up a new Client (see [docs](https://godoc.org/gopkg.in/olivere/elastic.v2#SetBasicAuth)). The `SetBasicAuth` options is available since 2.0.13. Anyway, here's how to do that with your own `http.Transport`:
 
 ```go
 // BasicAuthTransport 
