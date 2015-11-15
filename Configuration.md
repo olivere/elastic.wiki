@@ -1,5 +1,3 @@
-# Configuration settings
-
 Elastic comes with the following configuration settings:
 
 * `SetHttpClient(*http.Client)` allows you to configure your own `http.Client` and/or `http.Transport` (default is `http.DefaultClient`).
