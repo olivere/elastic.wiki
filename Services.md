@@ -17,7 +17,7 @@ if !exists {
 
 * [Create an index](/olivere/elastic/wiki/CreateIndex)
 * [Delete an index](/olivere/elastic/wiki/DeleteIndex)
-* [Check existance of an index](/olivere/elastic/wiki/IndexExists)
+* [Check existence of an index](/olivere/elastic/wiki/IndexExists)
 * [Ping](/olivere/elastic/wiki/Ping)
 * [Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
 * [List index names](/olivere/elastic/wiki/IndexNames)
