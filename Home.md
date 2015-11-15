@@ -18,6 +18,13 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [HTTP Transport](/olivere/elastic/wiki/HttpTransport), e.g. for authentication
 * [Errors](/olivere/elastic/wiki/Errors)
 * [Services](/olivere/elastic/wiki/Services)
+  * [Create index](/olivere/elastic/wiki/CreateIndex)
+  * [Check if index exists](/olivere/elastic/wiki/IndexExists)
+  * [Delete index](/olivere/elastic/wiki/DeleteIndex)
+  * [Add a document to an index](/olivere/elastic/wiki/Index)
+  * [Get document from an index](/olivere/elastic/wiki/Get)
+  * [Delete a document from an index](/olivere/elastic/wiki/Get)
+  * [Search for documents](/olivere/elastic/wiki/Search)
 * [Reindexer](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
 * [App Engine](/olivere/elastic/wiki/App Engine)
