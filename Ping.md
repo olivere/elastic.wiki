@@ -23,4 +23,11 @@ The reason for this special behavior are as follows: First, you typically use `P
 
 Anyway, just specify a URL with your Ping and you should be fine. :-)
 
-As this is probably the no. 1 question asked via GitHub issues, the behavior of [`Ping` has changed in elastic v3](https://github.com/olivere/elastic/blob/release-branch.v3/client.go#L1310). In v3, you always have to specify the URL of the server you want to Ping in the `PingService`.
+As this is probably the no. 1 question asked via GitHub issues, the behavior of [`Ping` has changed in elastic v3](https://github.com/olivere/elastic/blob/release-branch.v3/client.go#L1310). In v3, you always have to specify the URL of the server you want to Ping in the `PingService`:
+
+```go
+// Always specify the URL with elastic.v3
+info, code, err := client.Ping("<es-node-url>").Do()
+...
+```
+
