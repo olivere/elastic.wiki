@@ -21,3 +21,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
 * [Reindexer](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
 * [App Engine](/olivere/elastic/wiki/App Engine)
+* FAQ
+  * [Listing all indices]()
+  * [Programmatically determining Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
+
