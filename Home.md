@@ -8,6 +8,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
 * [Status](/olivere/elastic/wiki/Status)
 * [Philosophy](/olivere/elastic/wiki/Philosophy)
 * [Client](/olivere/elastic/wiki/Client)
+  * [Configuration](/olivere/elastic/wiki/Configuration)
   * [Sniffing](/olivere/elastic/wiki/Sniffing)
   * [Health check](/olivere/elastic/wiki/Healthcheck)
   * [Connection problems](/olivere/elastic/wiki/Connection-Problems)
