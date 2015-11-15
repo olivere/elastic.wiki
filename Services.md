@@ -15,12 +15,12 @@ if !exists {
 
 ## Services
 
-* [CreateIndex](/olivere/elastic/wiki/CreateIndex)
-* [DeleteIndex](/olivere/elastic/wiki/DeleteIndex)
-* [IndexExists](/olivere/elastic/wiki/IndexExists)
+* [Create an index](/olivere/elastic/wiki/CreateIndex)
+* [Delete an index](/olivere/elastic/wiki/DeleteIndex)
+* [Check existance of an index](/olivere/elastic/wiki/IndexExists)
 * [Ping](/olivere/elastic/wiki/Ping)
-* [ElasticsearchVersion](/olivere/elastic/wiki/ElasticsearchVersion)
-* [IndexNames](/olivere/elastic/wiki/IndexNames)
+* [Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
+* [List index names](/olivere/elastic/wiki/IndexNames)
 * [Index a document](/olivere/elastic/wiki/Index)
 * [Get a document](/olivere/elastic/wiki/Get)
 * [Update documents](/olivere/elastic/wiki/Update)
