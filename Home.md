@@ -23,7 +23,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Delete index](/olivere/elastic/wiki/DeleteIndex)
   * [Add a document to an index](/olivere/elastic/wiki/Index)
   * [Get document from an index](/olivere/elastic/wiki/Get)
-  * [Delete a document from an index](/olivere/elastic/wiki/Get)
+  * [Delete a document from an index](/olivere/elastic/wiki/Delete)
   * [Search for documents](/olivere/elastic/wiki/Search)
   * [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
   * [More&hellip;](/olivere/elastic/wiki/Services)
