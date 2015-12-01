@@ -1,6 +1,6 @@
 Elastic comes with the following configuration settings:
 
-* `SetHttpClient(*http.Client)` allows you to configure your own `http.Client` and/or `http.Transport` (default is `http.DefaultClient`).
+* `SetHttpClient(*http.Client)` allows you to configure your own `http.Client` and/or `http.Transport` (default is `http.DefaultClient`); it is a good idea to use the same `http.Client` (even if using `http.DefaultClient`) across many instances of Elastic in order to efficiently use open TCP connections.
 * `SetURL(...string)` allows you to specify which URLs to connect to (default is `http://127.0.0.1:9200`).
 * `SetBasicAuth(username, password string)` allows you to specify the HTTP Basic Authentication details. Use this e.g. with [Shield](https://www.elastic.co/guide/en/shield/current/index.html).
 * `SetSniff(bool)` allows you to specify whether Elastic should sniff the cluster periodically (default is `true`).
