@@ -33,5 +33,6 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
 * FAQ
   * [Ping a node](/olivere/elastic/wiki/Ping)
   * [Listing all indices](/olivere/elastic/wiki/IndexNames)
+  * [Listing all indices of an alias](/olivere/elastic/wiki/IndexNamesByAlias)
   * [Programmatically determining Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
 
