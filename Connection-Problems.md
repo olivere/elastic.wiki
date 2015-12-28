@@ -8,14 +8,14 @@ Elastic currently comes in two versions: One for Elasticsearch 1.x and another f
 
 ### Elasticsearch 1.x
 
-If you have Elasticsearch 1.x (e.g. 1.7.4) installed, you must use elastic.v2. Here's what you need to do:
+If you have Elasticsearch 1.x (e.g. 1.7.4) installed, you must use Elastic version 2. Here's what you need to do:
 
 1. `go get gopkg.in/olivere/elastic.v2`
 2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
 
 ### Elasticsearch 2.x
 
-If you have Elasticsearch 2.x (e.g. 2.1.1) installed, you must use elastic.v3. Here's what you need to do:
+If you have Elasticsearch 2.x (e.g. 2.1.1) installed, you must use Elastic version 3. Here's what you need to do:
 
 1. `go get gopkg.in/olivere/elastic.v3`
 2. Use `"gopkg.in/olivere/elastic.v3"` as your import path.
