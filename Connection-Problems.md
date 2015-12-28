@@ -63,7 +63,7 @@ if err != nil {
 
 ### What about the GitHub repository?
 
-Do not use the import path from the GitHub unless you know what you're doing. It's for people who want to hack on and contribute to Elastic. In a nutshell, **do not use this import path**: `"github.com/olivere/elastic"`. The code released on [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) and [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) is considered stable and is the import path of choice for end-users.
+**Do not use the import path from the GitHub repository unless you know what you're doing.** It's for people who want to hack on and contribute to Elastic. The code released on [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) and [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) is considered stable and is the import path of choice for end-users.
 
 ## How to figure out connection problems?
 
