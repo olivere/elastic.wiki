@@ -6,14 +6,18 @@ In a nutshell, a client is way to communicate with Elasticsearch. When interacti
 
 ## How do I create a client?
 
-That's very simple. Let's assume you have a) Elasticsearch installed and running with its default settings (i.e. available at `http://127.0.0.1:9200`) and b) you got Elastic by running `go get github.com/olivere/elastic` on the command line, all you need to do is:
+That's very simple. Let's assume you have a) Elasticsearch installed and running with its default settings (i.e. available at `http://127.0.0.1:9200`) and b) you got Elastic by running `go get gopkg.in/olivere/elastic.v2` (for Elasticsearch 1.x) or `go get gopkg.in/olivere/elastic.v3` (for Elasticsearch 2.x) on the command line, all you need to do is:
 
 ```go
 // Import net/http and elastic
 import (
   "net/http"
 
-  "github.com/olivere/elastic"
+  // Use this for Elasticsearch 1.x:
+  "gopkg.in/olivere/elastic.v2"
+
+  // Use this for Elasticsearch 2.x:
+  "gopkg.in/olivere/elastic.v3"
 )
 
 ...
