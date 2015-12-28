@@ -61,6 +61,10 @@ if err != nil {
 ...
 ```
 
+### What about the GitHub repository?
+
+Do not use the import path from the GitHub unless you know what you're doing. It's for people who want to hack on and contribute to Elastic. In a nutshell, **do not use this import path**: `"github.com/olivere/elastic"`. The code released on [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) and [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) is considered stable and is the import path of choice for end-users.
+
 ## How to figure out connection problems?
 
 When [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) is enabled (the default), Elastic uses the [Nodes Info API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-nodes-info.html) to find all nodes in the cluster. After it finds these nodes, it updates the internal list of connections and keeps it updated periodically.
