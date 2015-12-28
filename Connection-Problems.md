@@ -2,6 +2,24 @@ This page describes what to do when you cannot get Elastic to connect to an Elas
 
 You can provide one or more URLs to `NewClient(...)` that Elastic will use to connect to a node/a cluster. On startup, Elastic will make sure to have at least one working connection. If Elastic does not find an active connection, `NewClient(...)` will fail straight away with error `elastic.ErrNoClient`.
 
+## Did you use the right version of Elastic?
+
+Elastic currently comes in two versions: One for Elasticsearch 1.x and another for Elasticsearch 2.x. You need to use the right combination of Elastic and Elasticsearch.
+
+### Elasticsearch 1.x
+
+If you have Elasticsearch 1.x (e.g. 1.7.4) installed, you must use elastic.v2. Here's what you need to do:
+
+1. `go get gopkg.in/olivere/elastic.v2`
+2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
+
+### Elasticsearch 2.x
+
+If you have Elasticsearch 2.x (e.g. 2.1.1) installed, you must use elastic.v3. Here's what you need to do:
+
+1. `go get gopkg.in/olivere/elastic.v3`
+2. Use `"gopkg.in/olivere/elastic.v3"` as your import path.
+
 ## How to figure out connection problems?
 
 When [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) is enabled (the default), Elastic uses the [Nodes Info API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-nodes-info.html) to find all nodes in the cluster. After it finds these nodes, it updates the internal list of connections and keeps it updated periodically.
