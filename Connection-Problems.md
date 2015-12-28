@@ -13,12 +13,53 @@ If you have Elasticsearch 1.x (e.g. 1.7.4) installed, you must use Elastic versi
 1. `go get gopkg.in/olivere/elastic.v2`
 2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
 
+Example:
+
+```go
+// Create a client for Elasticsearch 1.x
+
+import (
+  "net/http"
+
+  "gopkg.in/olivere/elastic.v2"
+)
+
+...
+// Create a client
+client, err := elastic.NewClient()
+if err != nil {
+  // Handle error
+  panic(err)
+}
+...
+```
+
 ### Elasticsearch 2.x
 
 If you have Elasticsearch 2.x (e.g. 2.1.1) installed, you must use Elastic version 3. Here's what you need to do:
 
 1. `go get gopkg.in/olivere/elastic.v3`
 2. Use `"gopkg.in/olivere/elastic.v3"` as your import path.
+
+
+```go
+// Create a client for Elasticsearch 2.x
+
+import (
+  "net/http"
+
+  "gopkg.in/olivere/elastic.v3" // Notice the v3 here!
+)
+
+...
+// Create a client
+client, err := elastic.NewClient()
+if err != nil {
+  // Handle error
+  panic(err)
+}
+...
+```
 
 ## How to figure out connection problems?
 
