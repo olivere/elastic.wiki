@@ -2,7 +2,7 @@ This page describes what to do when you cannot get Elastic to connect to an Elas
 
 You can provide one or more URLs to `NewClient(...)` that Elastic will use to connect to a node/a cluster. On startup, Elastic will make sure to have at least one working connection. If Elastic does not find an active connection, `NewClient(...)` will fail straight away with error `elastic.ErrNoClient`.
 
-## Did you use the right version of Elastic?
+## Do you use the right version of Elastic?
 
 Elastic currently comes in two versions: One for Elasticsearch 1.x and another for Elasticsearch 2.x. You need to use the right combination of Elastic and Elasticsearch.
 
