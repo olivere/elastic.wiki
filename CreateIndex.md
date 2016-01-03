@@ -25,7 +25,7 @@ mapping := `{
 	}
 }`
 
-createIndex, err := client.CreateIndex("twitter").Body(mapping).Do()
+createIndex, err := client.CreateIndex("twitter").BodyString(mapping).Do()
 if err != nil {
     // Handle error
     panic(err)
@@ -34,3 +34,7 @@ if !createIndex.Acknowledged {
     // Not acknowledged
 }
 ```
+
+Notice that you can also use `BodyJson(...)` and provide an `interface{}` value to it (most probably a `map[string]interface{}`). It will be serialized to JSON before used as the body of the request.
+
+See the [Create Index API](https://www.elastic.co/guide/en/elasticsearch/reference/2.x/indices-create-index.html) for more details.
