@@ -240,7 +240,7 @@ func (f *Finder) decodeFilms(res *elastic.SearchResult) ([]*Film, error) {
 	var films []*Film
 	for _, hit := range res.Hits.Hits {
 		film := new(Film)
-		if err := json.Unmarshal(*hit.Source, &film); err != nil {
+		if err := json.Unmarshal(*hit.Source, film); err != nil {
 			return nil, err
 		}
 		// TODO Add Score here, e.g.:
