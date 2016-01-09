@@ -27,6 +27,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Search for documents](/olivere/elastic/wiki/Search)
   * [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
   * [More&hellip;](/olivere/elastic/wiki/Services)
+* [Query DSL](/olivere/elastic/wiki/QueryDSL)
 * [Reindexer](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
 * [App Engine](/olivere/elastic/wiki/App Engine)
