@@ -1,5 +1,7 @@
 # Bulk Processor
 
+**This wiki page describes unfinished features**
+
 A Bulk Processor is a service that can be started to receive bulk requests and commit them to Elasticsearch in the background. It is similar to the [BulkProcessor in the Java Client API](https://www.elastic.co/guide/en/elasticsearch/client/java-api/2.1/java-docs-bulk-processor.html) but has some conceptual differences.
 
 ## Setup
