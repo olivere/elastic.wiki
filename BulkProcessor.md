@@ -178,4 +178,4 @@ for i, w := range stats.Workers {
 
 ## Example usage
 
-TODO
+See [this gist](https://gist.github.com/olivere/a1dd52fc28cdfbbd6d4f) for a working example of a failure resilient process that uses BulkProcessor under the hood.
