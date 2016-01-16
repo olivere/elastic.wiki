@@ -97,15 +97,49 @@ if err != nil { ... }
 
 ## Manual flush
 
-TODO
+Automatically committing bulk requests based on a policy is all fine, especially for long-running background tasks. However, sometimes you need to write e.g. a migration process that needs to commit all requests before the program exits. While the `Close` call on the bulk processor ensures that, there's a second method of ensuring all data is sent to Elasticsearch: `Flush`.
+
+Here's an example that manually asks all workers on the bulk processor to flush its data to Elasticsearch:
+
+```go
+client, err := elastic.NewClient()
+if err != nil { ... }
+
+// Setup a bulk processor
+p, err := client.BulkProcessor().
+    Name("MyBackgroundWorker-1").
+    Workers(2).
+    Do()
+if err != nil { ... }
+
+// ... Do some work here ...
+
+// Ask workers to commit all requests
+err = p.Flush()
+if err != nil { ... }
+```
+
+Notice that `Flush` is synchronous: It waits until all workers acknowledged that requests have been written.
 
 ## Before/After callbacks
 
-TODO
+To get more control about how bulk processor sends requests to Elasticsearch and processes its responses, you can use the `Before` and `After` callbacks.
+
+The Before callback is a function that gets a sequential execution identifier and the list of bulk requests that will be sent to Elasticsearch. As its name implies, it gets called *before* sending the requests to Elasticsearch.
+
+The After callback is a function that gets a sequential execution identifier, the list of bulk requests that we've tried to send, the response from Elasticsearch, and an error (which can be `nil`). The After callback is called *after* the requests have been sent to Elasticsearch.
+
+What is the purpose of the Before and After callbacks? Well, first you can collect some statistics on throughput or use it for logging. But more importantly, you can use the callbacks to handle accordingly when things go wrong. For example, if your Elasticsearch cluster goes down, the bulk processor will try to commit all your requests. If they cannot be processed and you do nothing, requests bulk up and--eventually--the system might crash. So a good way to find out that Elasticsearch has a problem is that you set up an After callback and watch the error parameter. If it is not nil, something's gone wrong, and you should probably throttle or even stop passing more requests to the bulk processor.
 
 ## Error handling
 
-TODO
+Starting a background process like a bulk processor is straightforward as long as things go smooth. It gets much harder when errors occur.
+
+As we saw in the last chapter, error handling and throttling can be done with the After callback. This section describes what happens when errors occur and what options you have to build resilient systems.
+
+First of all, bulk processor retries on failure using exponential backoff. This means that when a worker fails to commit a list of requests to Elasticsearch, it will automatically retry. First the worker will choose a small retry interval of say 500ms. The retry interval will increase exponentially with every failed attempt. This is why it's called exponential backoff.
+
+If bulk processor fails many many times, it will eventually give up. This is when the After callback gets triggered. If the After callback passes a non-nil error parameter, you should be warned that there's something going wrong. However, bulk processor has no way of knowing what's the correct way to handle the problem. It needs the caller to decide an appropriate solution. E.g. one application is indexing log files and could, without further ado, stop processing and simply restart a new bulk processor later. Another application has critical data and might decide to stop passing requests to bulk processor until the Elasticsearch cluster is up again. **There is no promise from bulk processor other than "we try our best to put your data into Elasticsearch".**
 
 ## Stats
 
