@@ -26,6 +26,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Delete a document from an index](/olivere/elastic/wiki/Delete)
   * [Search for documents](/olivere/elastic/wiki/Search)
   * [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
+  * [Bulk processor](/olivere/elastic/wiki/BulkProcessor)
   * [More&hellip;](/olivere/elastic/wiki/Services)
 * [Query DSL](/olivere/elastic/wiki/QueryDSL)
 * [Reindexer](/olivere/elastic/wiki/Reindexer)
