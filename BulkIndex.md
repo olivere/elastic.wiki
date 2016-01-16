@@ -2,6 +2,8 @@ The [Bulk API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/cur
 
 Here's an example of how to use the Bulk API with Elastic.
 
+Notice that you might also be interested in [Bulk processor](/olivere/elastic/wiki/BulkProcessor). Bulk processor does bulk processing in the background, similar to the [BulkProcessor from the Java API]().
+
 ```go
 client, err := elastic.NewClient()
 if err != nil {
