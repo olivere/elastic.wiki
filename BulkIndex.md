@@ -1,8 +1,8 @@
-The [Bulk API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/docs-bulk.html#docs-bulk) of Elasticsearch enables users to perform many index/update/delete operations in a single request.
+The [Bulk API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/docs-bulk.html#docs-bulk) in Elasticsearch enables users to perform many index/update/delete operations in a single request.
 
-Here's an example of how to use the Bulk API with Elastic.
+Instead of doing it manually (as described here), you might also be interested in [Bulk processor](/olivere/elastic/wiki/BulkProcessor). Bulk processor does bulk processing in the background, similar to the [BulkProcessor from the Java API](https://www.elastic.co/guide/en/elasticsearch/client/java-api/2.1/java-docs-bulk-processor.html).
 
-Notice that you might also be interested in [Bulk processor](/olivere/elastic/wiki/BulkProcessor). Bulk processor does bulk processing in the background, similar to the [BulkProcessor from the Java API](https://www.elastic.co/guide/en/elasticsearch/client/java-api/2.1/java-docs-bulk-processor.html).
+Here's an example of how to use the Bulk API directly with Elastic.
 
 ```go
 client, err := elastic.NewClient()
