@@ -143,7 +143,38 @@ If bulk processor fails many many times, it will eventually give up. This is whe
 
 ## Stats
 
-TODO
+If you're the logging, tracing, and statistics person, we got you covered. If you ask bulk processor to collect statistics, you can later retrieve them.
+
+```go
+// Create a client
+client, err := elastic.NewClient()
+if err != nil { ... }
+
+// Setup a bulk processor
+p, err := client.BulkProcessor().
+    Name("MyBackgroundWorker-1").
+    Stats(true).                   // enable collecting stats
+    Do()
+if err != nil { ... }
+
+// ... Do some work here ...
+
+// Get a snapshot of stats (always blank if not enabled--see above)
+stats = p.Stats()
+
+fmt.Printf("Number of times flush has been invoked: %d\n", stats.Flushed)
+fmt.Printf("Number of times workers committed reqs: %d\n", stats.Committed)
+fmt.Printf("Number of requests indexed            : %d\n", stats.Indexed)
+fmt.Printf("Number of requests reported as created: %d\n", stats.Created)
+fmt.Printf("Number of requests reported as updated: %d\n", stats.Updated)
+fmt.Printf("Number of requests reported as success: %d\n", stats.Succeeded)
+fmt.Printf("Number of requests reported as failed : %d\n", stats.Failed)
+
+for i, w := range stats.Workers {
+  fmt.Printf("Worker %d: Number of requests queued: %d\n", i, w.Queued)
+  fmt.Printf("           Last response time       : %v\n", i, w.LastDuration)
+}
+```
 
 ## Example usage
 
