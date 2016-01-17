@@ -89,7 +89,7 @@ p, err := client.BulkProcessor().
     Name("MyBackgroundWorker-1").
     Workers(2).
     BulkActions(1000).              // commit if # requests >= 1000
-    BulkSize(2 << 10).              // commit if size of requests >= 2 MB
+    BulkSize(2 << 20).              // commit if size of requests >= 2 MB
     FlushInterval(30*time.Second).  // commit every 30s
     Do()
 if err != nil { ... }
@@ -174,6 +174,36 @@ for i, w := range stats.Workers {
   fmt.Printf("Worker %d: Number of requests queued: %d\n", i, w.Queued)
   fmt.Printf("           Last response time       : %v\n", i, w.LastDuration)
 }
+```
+
+## List of options
+
+Here's the list of options that can be passed into `BulkProcessorService` to create a `BulkProcessor`:
+
+* **Before**: A callback that will be invoked before a commit to Elasticsearch.
+* **After**: A callback that will be invoked after a commit to Elasticsearch.
+* **Name**: An (optional) name you can give this bulk processor. This is helpful if you set up different bulk processors in your application and you want to e.g. print statistics.
+* **Workers**: The number of workers that are able to receive bulk requests and eventually commit them to Elasticsearch. The default is 1.
+* **BulkActions**: The number of requests that can be enqueued before the bulk processor decides to commit. The default is 1000.
+* **BulkSize**: The number of bytes that the bulk requests can take up before the bulk processor decides to commit. The default is 5MB. 
+* **FlushInterval**: A `time.Duration` after which bulk requests are committed, regardless of other tresholds. Set to zero to disable. By default, this is disabled. 
+* **Stats**: A flag that indicates whether the bulk processor should collect stats while running. You need to set this to `true` if you want to get a snapshot of stats later. By default, this is disabled.
+
+Here's an example of all settings:
+
+```go
+// Setup a bulk processor
+p, err := client.BulkProcessor().
+    Name("MyBackgroundWorker-1").
+    Before(beforeCallback).         // func to call before commits
+    After(afterCallback).           // func to call after commits
+    Workers(4).                     // number of workers
+    BulkActions(1000).              // commit if # requests >= 1000
+    BulkSize(2 << 20).              // commit if size of requests >= 2 MB
+    FlushInterval(30*time.Second).  // commit every 30s
+    Stats(true).                    // collect stats
+    Do()
+if err != nil { ... }
 ```
 
 ## Example usage
