@@ -8,7 +8,7 @@ There are two use cases for a client.
 
 ### NewClient
 
-The default use case is to have a client that does all the heavy lifting for you: It monitors nodes in your cluster and adds and removes them automatically; it does health checks for existing nodes; it has retries etc. You create this type of client with `elastic.NewClient(...)` (see below).
+The default use case is to have a client that does all the heavy lifting for you: It [monitors nodes](/olivere/elastic/wiki/Sniffing) in your cluster and adds and removes them automatically; it does [health checks](/olivere/elastic/wiki/Healthcheck) for existing nodes; it has retries etc. You create this type of client with `elastic.NewClient(...)` (see below).
 
 ### NewSimpleClient
 
