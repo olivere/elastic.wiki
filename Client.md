@@ -12,7 +12,9 @@ The default use case is to have a client that does all the heavy lifting for you
 
 ### NewSimpleClient
 
-When in a restricted environment like [App Engine](/olivere/elastic/wiki/App Engine), you might need a very simple, request-scoped client. For your convenience, there is a `elastic.NewSimpleClient(...)` that disables all the fancy stuff like sniffing and health checks.
+When in a restricted environment like [App Engine](/olivere/elastic/wiki/App Engine), you might need a very simple, request-scoped client. For your convenience, there is a `elastic.NewSimpleClient(...)` that disables all the fancy stuff like sniffing and health checks. Furthermore, it sets retries to 1 by default.
+
+Under the hood, a simple client is simply a stripped down, differently configured Client. However, both `NewClient` and `NewSimpleClient` return a `*Client`, so all features stay the same.
 
 ## How do I create a client?
 
