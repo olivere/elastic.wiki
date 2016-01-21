@@ -42,7 +42,7 @@ if err != nil {
 ...
 ```
 
-**Notice:** To create a simple client, replace `elastic.NewClient()` with `elastic.NewSimpleClient()`. All other features of Elastic are the same since both NewClient and NewSimpleClient both return a Client, just initialized with different options.
+**Notice:** To create a simple client, replace `elastic.NewClient()` with `elastic.NewSimpleClient()`. All other features of Elastic are the same since both `NewClient` and `NewSimpleClient` return a `*Client`. They are just initialized with different options.
 
 If your Elasticsearch server is running on a different IP and/or port, just provide a URL to `NewClient`:
 
