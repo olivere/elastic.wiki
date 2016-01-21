@@ -64,7 +64,7 @@ p.Add(r)
 
 Notice how we set the index and type on the request level. We need to do this with every request sent to a bulk processor; otherwise it won't be able to tell Elasticsearch how to index the document.
 
-## Tresholds
+## Thresholds
 
 When you add a new request via `Add`, the request is not automatically committed to Elasticsearch. The whole idea of a bulk processor is to gather requests and finally send them to Elasticsearch in a batch.
 
@@ -74,8 +74,8 @@ Now, when does bulk processor send these batches? There are 3 parameters that yo
 2. When the batch exceeds a certain size (in bytes).
 3. When the batch exceeds a certain timeout.
 
-To specify the treshold for "number of requests", use the `BulkActions(int)` function on the bulk processor service.
-To specify the treshold for the "size of the requests", use the `BulkSize(int)` function.
+To specify the threshold for "number of requests", use the `BulkActions(int)` function on the bulk processor service.
+To specify the threshold for the "size of the requests", use the `BulkSize(int)` function.
 To specify an automatic flush, use the `FlushInterval(time.Duration)` function.
 
 You can combine all of the three options:
