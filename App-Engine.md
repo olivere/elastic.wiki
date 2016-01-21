@@ -40,3 +40,5 @@ client, err := elastic.NewClient(
     elastic.SetHealthcheckTimeoutStartup(0),
 )
 ```
+
+Notice that you might use [`elastic.NewSimpleClient(...)`](/olivere/elastic/wiki/Client#newsimpleclient) for a restricted environment like App Engine.
