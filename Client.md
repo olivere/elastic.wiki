@@ -4,7 +4,13 @@ This page describes how to create a new client, what a client does when created,
 
 In a nutshell, a client is way to communicate with Elasticsearch. When interacting with Elasticsearch, a few things need to be known in advance. For example, Elastic needs to know to which Elasticsearch cluster/nodes you want to connect to, what happens when a connection to a node is lost (because the node goes down for some reason) etc. All of these details are abstracted away in a client.
 
-There are two use cases for a client. The default use case is to have a client that does all the heavy lifting for you: It monitors nodes in your cluster and adds and removes them automatically; it does health checks for existing nodes; it has retries etc. You create this type of client with `elastic.NewClient(...)` (see below).
+There are two use cases for a client.
+
+### NewClient
+
+The default use case is to have a client that does all the heavy lifting for you: It monitors nodes in your cluster and adds and removes them automatically; it does health checks for existing nodes; it has retries etc. You create this type of client with `elastic.NewClient(...)` (see below).
+
+### NewSimpleClient
 
 When in a restricted environment like [App Engine](/olivere/elastic/wiki/App Engine), you might need a very simple, request-scoped client. For your convenience, there is a `elastic.NewSimpleClient(...)` that disables all the fancy stuff like sniffing and health checks.
 
