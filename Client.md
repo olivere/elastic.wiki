@@ -4,6 +4,10 @@ This page describes how to create a new client, what a client does when created,
 
 In a nutshell, a client is way to communicate with Elasticsearch. When interacting with Elasticsearch, a few things need to be known in advance. For example, Elastic needs to know to which Elasticsearch cluster/nodes you want to connect to, what happens when a connection to a node is lost (because the node goes down for some reason) etc. All of these details are abstracted away in a client.
 
+There are two use cases for a client. The default use case is to have a client that does all the heavy lifting for you: It monitors nodes in your cluster and adds and removes them automatically; it does health checks for existing nodes; it has retries etc. You create this type of client with `elastic.NewClient(...)` (see below).
+
+When in a restricted environment like [App Engine](/olivere/elastic/wiki/AppEngine), you might need a very simple, request-scoped client. For your convenience, there is a `elastic.NewSimpleClient(...)` that disables all the fancy stuff like sniffing and health checks.
+
 ## How do I create a client?
 
 That's very simple. Let's assume you have a) Elasticsearch installed and running with its default settings (i.e. available at `http://127.0.0.1:9200`) and b) you got Elastic by running `go get gopkg.in/olivere/elastic.v2` (for Elasticsearch 1.x) or `go get gopkg.in/olivere/elastic.v3` (for Elasticsearch 2.x) on the command line, all you need to do is:
@@ -30,6 +34,8 @@ if err != nil {
 ...
 ```
 
+**Notice:** To create a simple client, replace `elastic.NewClient()` with `elastic.NewSimpleClient()`. All other features of Elastic are the same since both NewClient and NewSimpleClient both return a Client, just initialized with different options.
+
 If your Elasticsearch server is running on a different IP and/or port, just provide a URL to `NewClient`:
 
 ```go
@@ -41,7 +47,7 @@ if err != nil {
 }
 ```
 
-If the parameters to NewClient seem strange, [read this article](http://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis) by Dave Cheney for how it works and why it's useful.
+If the parameters to `NewClient` seem strange, [read this article](http://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis) by Dave Cheney for how it works and why it's useful.
 
 If you have an Elasticsearch cluster with several nodes, you can provide a list of URLs to connect to. However, this is not necessary as Elastic will automatically figure out all nodes in your cluster for you automatically (see [sniffing](/olivere/elastic/wiki/Sniffing)).
 
