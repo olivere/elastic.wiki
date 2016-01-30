@@ -9,7 +9,7 @@ if err != nil {
         // This shouldn't happen
         ...
     }
-    log.Printf("Elastic failed with status %d and error %s.", e.Status, e.Message)
+    log.Printf("Elastic failed with status %d and error %s.", e.Status, e.Details)
     ...
 }
 ```
