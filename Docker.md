@@ -1,3 +1,5 @@
+# Background
+
 If you are running Elasticsearch inside a [Docker container](https://registry.hub.docker.com/u/library/elasticsearch/), you need to make sure that Elasticsearch returns an IP address that is accessible from outside of the container. You can do that by specifying the `network.publish_host` (or `network.host`) setting, as [stated in the Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html):
 
 > The `network.publish_host` setting allows to control the host the node will publish itself within
@@ -9,6 +11,12 @@ If you are running Elasticsearch inside a [Docker container](https://registry.hu
 > `network.publish_host` to the same host value.
 
 If you don't configure your Elasticsearch inside Docker, the sniffing process won't work. You can either disable sniffing, or configure the network settings.
+
+# Example repository
+
+For convenience, I've [created a repository](https://github.com/olivere/elastic-with-docker) that you can use as an example on how to use Elastic with Docker / Docker Compose.
+
+# Reports from a user
 
 Here's a step-by-step guide from a user that got it to work on a Mac ([#57](/olivere/elastic/issues/57)):
 
