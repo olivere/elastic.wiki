@@ -11,7 +11,7 @@ if err != nil {
     // Handle error
     panic(err)
 }
-if res.Acknowledged {
+if res.Found {
     fmt.Print("Document deleted from from index\n")
 }
 ```
