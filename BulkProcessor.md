@@ -206,6 +206,28 @@ p, err := client.BulkProcessor().
 if err != nil { ... }
 ```
 
+## FAQ
+
+1. Why does Bulk Processor lose requests when my application quits?
+
+You are responsible for flushing/closing the bulk processor before your application quits. Otherwise you might lose a batch of documents.
+
+Use e.g. the following pattern to ensure that the bulk processor flushes all documents before the application quits.
+
+```go
+p, err := elastic.NewBulkProcessor()...Do()
+if err != nil {
+  return err
+}
+defer p.Close()  // Close flushes documents
+```
+
+2. Why does bulk processor stats return failed documents?
+
+The `Failed` property of the bulk processor indicates the number of bulk requests returned as "failed" from Elasticsearch. There is nothing special in bulk processor, and this may happen if you use the Bulk API outside of bulk processor. You must handle these cases in your client. Some applications might want to re-add to the bulk processor, some want to trigger an event: That's application-specific.
+
+Short: The application is responsible for handling those cases.
+
 ## Example usage
 
 See [this gist](https://gist.github.com/olivere/a1dd52fc28cdfbbd6d4f) for a working example of a failure resilient process that uses BulkProcessor under the hood.
