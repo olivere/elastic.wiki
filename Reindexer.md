@@ -1,6 +1,6 @@
 Reindexing is e.g. necessary when you want to apply changes to your mapping in existing data.
 
-There are currently two solutions for Reindexing. A home-grown version that is specific to Elastic, and a [Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-reindex.html) that was introduced with Elasticsearch 2.3.0.
+There are currently two solutions for Reindexing. A home-grown version that is specific to Elastic (and available in all recent versions of Elastic), and a native [Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-reindex.html) that was introduced in Elasticsearch 2.3.0.
 
 ## Reindexing with Elasticsearch Reindex API (2.3.0 or later)
 
