@@ -1,5 +1,29 @@
-Reindexing is e.g. necessary when you want to apply changes to your mapping in existing data. However, reindexing is currently a client-side operation. To make things easier for application programmers, Elastic contains a helper to reindex indices, even between clusters. 
+Reindexing is e.g. necessary when you want to apply changes to your mapping in existing data.
 
+There are currently two solutions for Reindexing. A home-grown version that is specific to Elastic, and a [Reindex API](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-reindex.html) that was introduced with Elasticsearch 2.3.0.
+
+## Reindexing with Elasticsearch Reindex API (2.3.0 or later)
+
+The Reindex API in Elasticsearch 2.3.0+ is [documented here](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-reindex.html). It is available in Elastic 3.0.29 or later.
+
+Here's an example of using the Reindex API with Elastic:
+
+```go
+client, err := elastic.NewClient()
+if err != nil { ... }
+
+src := elastic.NewReindexSource().Index("source_index")
+dst := elastic.NewReindexDestination().Index("target_index")
+res, err := client.ReindexTask().Source(src).Destination(dst).Refresh(true).Do()
+if err != nil { ... }
+fmt.Printf("Reindexed a total of %d documents\n", res.Total)
+```
+
+The tests in [`reindex_test.go`](https://github.com/olivere/elastic/blob/release-branch.v3/reindex_test.go) illustrate how to use the API in detail.
+
+## Reindexing with Elastic's Reindexer (pre-2.3.0)
+
+Reindexing is e.g. necessary when you want to apply changes to your mapping in existing data. However, before 2.3.0, reindexing could only be done as a client-side operation. To make things easier for application programmers, Elastic contains a helper to reindex indices, even between clusters. You can still use this Reindexer, even with versions later than 2.3.0.
 The Elasticsearch documentation has a [section about reindexing](http://www.elastic.co/guide/en/elasticsearch/guide/current/reindex.html) if you want more information.
 
 Here's an example of the Reindexer with various options:
