@@ -29,7 +29,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Bulk processor](/olivere/elastic/wiki/BulkProcessor)
   * [More&hellip;](/olivere/elastic/wiki/Services)
 * [Query DSL](/olivere/elastic/wiki/QueryDSL)
-* [Reindexer](/olivere/elastic/wiki/Reindexer)
+* [Reindexing](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
 * [App Engine](/olivere/elastic/wiki/App Engine)
 * FAQ
