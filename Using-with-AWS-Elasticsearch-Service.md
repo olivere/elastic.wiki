@@ -39,8 +39,7 @@ AWS Elasticsearch Service occasionally does not return the node details needed b
 
 Thanks to [@mthenw](https://github.com/mthenw) who wrote his own `http.Transport` (see [#317](https://github.com/olivere/elastic/issues/317#issuecomment-230994761)) based on https://github.com/smartystreets/go-aws-auth:
 
-```
-
+```go
 import (
 	awsauth "github.com/smartystreets/go-aws-auth"
 )
@@ -60,20 +59,20 @@ func (a AWSSigningTransport) RoundTrip(req *http.Request) (*http.Response, error
 
 Usage: 
 
-```
-	signingTransport := AWSSigningTransport{
-		Credentials: awsauth.Credentials{
-			AccessKeyID:     os.Getenv("AWS_ACCESS_KEY"),
-			SecretAccessKey: os.Getenv("AWS_SECRET_KEY"),
-		},
-		HTTPClient: http.DefaultClient,
-	}
-	signingClient := &http.Client{Transport: http.RoundTripper(signingTransport)}
+```go
+signingTransport := AWSSigningTransport{
+	Credentials: awsauth.Credentials{
+		AccessKeyID:     os.Getenv("AWS_ACCESS_KEY"),
+		SecretAccessKey: os.Getenv("AWS_SECRET_KEY"),
+	},
+	HTTPClient: http.DefaultClient,
+}
+signingClient := &http.Client{Transport: http.RoundTripper(signingTransport)}
 
-	return elastic.NewClient(
-		elastic.SetURL(...),
-		elastic.SetScheme("https"),
-		elastic.SetHttpClient(signingClient),
-		elastic.SetSniff(false),
-	)
+return elastic.NewClient(
+	elastic.SetURL(...),
+	elastic.SetScheme("https"),
+	elastic.SetHttpClient(signingClient),
+	elastic.SetSniff(false),
+)
 ```
