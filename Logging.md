@@ -52,3 +52,12 @@ logger := log.NewLogfmtLogger(os.Stdout)
 wrappedLogger := &wrapKitLogger{logger}
 client, err := elastic.NewClient(elastic.SetErrorLog(wrappedLogger))
 ```
+
+
+
+client, err := elastic.NewClient(
+  elastic.SetErrorLog(log.New(os.Stderr, "ELASTIC ", log.LstdFlags)),
+  elastic.SetInfoLog(log.New(os.Stdout, "", log.LstdFlags))),
+elastic.SetTraceLog(log.New(os.Stderr, "[[ELASTIC]]", 0))))
+
+will enable data outputs.
