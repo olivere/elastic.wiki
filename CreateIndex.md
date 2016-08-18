@@ -37,4 +37,4 @@ if !createIndex.Acknowledged {
 
 Notice that you can also use `BodyJson(...)` and provide an `interface{}` value to it (most probably a `map[string]interface{}`). It will be serialized to JSON and then used as the body of the request.
 
-See the [Create Index API documentation](https://www.elastic.co/guide/en/elasticsearch/reference/2.x/indices-create-index.html) for more details.
+See the [Create Index API documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-create-index.html) for more details.
