@@ -56,7 +56,7 @@ t := Tweet{User: "telexico", Message: "Elasticsearch is great."}
 
 // Create a bulk index request
 // NOTICE: It is important to set the index and type here!
-r := elastic.NewBulkIndexRequest().Index("twitter").Type("tweet").Id("12345")
+r := elastic.NewBulkIndexRequest().Index("twitter").Type("tweet").Id("12345").Doc(t)
 
 // Add the request r to the processor p
 p.Add(r)
