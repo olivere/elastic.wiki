@@ -53,7 +53,7 @@ func main() {
 	g.Go(func() error {
 		defer close(hits)
 		for {
-			results, err := client.Scroll("store2").Type("product").Size(100).Do()
+			results, err := client.Scroll("warehouse").Type("product").Size(100).Do()
 			if err == io.EOF {
 				return nil // all results retrieved
 			}
