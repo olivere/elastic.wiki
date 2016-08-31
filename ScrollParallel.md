@@ -1,4 +1,4 @@
-The `ScrollService` allows you to iterate through a large resultset. The example below illustrates how to do that effectively as a pipeline, using multiple goroutines. We use the excellent `golang.org/x/sync/errgroup` for our solution.
+The `ScrollService` allows you to iterate through a large result set. The example below illustrates how to do that effectively as a pipeline, using multiple goroutines. We use the excellent `golang.org/x/sync/errgroup` for our solution.
 
 ```go
 package main
@@ -32,14 +32,14 @@ func main() {
 	bar := pb.StartNew(int(total))
 
 	// This example illustrates how to use goroutines to iterate
-	// through a resultset via ScrollService.
+	// through a result set via ScrollService.
 	//
 	// It uses the excellent golang.org/x/sync/errgroup package to do so.
 	//
-	// The first goroutine will Scroll through the resultset and send
-	// individual results to a channel.
+	// The first goroutine will Scroll through the result set and send
+	// individual documents to a channel.
 	//
-	// The second cluster of goroutines will receive results from the channel and
+	// The second cluster of goroutines will receive documents from the channel and
 	// deserialize them.
 	//
 	// Feel free to add a third goroutine to do something with the
@@ -48,12 +48,14 @@ func main() {
 	// Let's go.
 
 	// 1st goroutine sends individual hits to channel.
-	hits := make(chan *elastic.SearchHit)
+	hits := make(chan json.RawMessage)
 	g, ctx := errgroup.WithContext(context.Background())
 	g.Go(func() error {
 		defer close(hits)
+		// Initialize scroller. Just don't call Do yet.
+		scroll := client.Scroll("warehouse").Type("product").Size(100)
 		for {
-			results, err := client.Scroll("warehouse").Type("product").Size(100).Do()
+			results, err := scroll.Do()
 			if err == io.EOF {
 				return nil // all results retrieved
 			}
@@ -63,7 +65,7 @@ func main() {
 
 			// Send the hits to the hits channel
 			for _, hit := range results.Hits.Hits {
-				hits <- hit
+				hits <- *hit.Source
 			}
 
 			// Check if we need to terminate early
@@ -73,7 +75,6 @@ func main() {
 				return ctx.Err()
 			}
 		}
-		return nil
 	})
 
 	// 2nd goroutine receives hits and deserializes them.
@@ -84,7 +85,7 @@ func main() {
 			for hit := range hits {
 				// Deserialize
 				var p Product
-				err := json.Unmarshal(*hit.Source, &p)
+				err := json.Unmarshal(hit, &p)
 				if err != nil {
 					return err
 				}
@@ -116,5 +117,5 @@ func main() {
 }
 ```
 
-**Notice**: You can sort the results with `ScrollService`. But that comes with a big performance penalty. Elasticsearch has to sort results first before returning them to you. So if all you need is to get each result from a resultset (potentially with a `Query`), do **not** add a sort order. See [here](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/search-request-scroll.html) for details.
+**Notice**: You can sort the results with `ScrollService`. But that comes with a big performance hit. Elasticsearch has to sort results first before returning them to you. So if all you need is to get each result from a result set (potentially with a `Query`), do **not** add a sort order. See [here](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/search-request-scroll.html) for details.
 
