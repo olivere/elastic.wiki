@@ -1,4 +1,4 @@
-The `ScrollService` allows you to iterate through a large result set. The example below illustrates how to do that effectively as a pipeline, using multiple goroutines. We use the excellent `golang.org/x/sync/errgroup` for our solution.
+The `ScrollService` allows you to iterate through a large result set. The example below for elastic v3.0.50+ illustrates how to do that effectively as a pipeline, using multiple goroutines. We use the excellent `golang.org/x/sync/errgroup` for our solution.
 
 ```go
 package main
