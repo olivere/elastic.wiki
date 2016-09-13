@@ -76,3 +76,36 @@ return elastic.NewClient(
 	elastic.SetSniff(false),
 )
 ```
+
+## Apex - AWS Lambda integration
+Another library by [@edoardo849](https://github.com/edoardo849) uses a `RoundTripper` that can be tweaked by adding custom timeouts etc... The library is meant to be used within the [Apex.run](https://github.com/apex/go-apex) framework in a Lambda function. It also adds an **optional** feature to log the http request and response for debugging purposes.
+
+Usage:
+
+```go
+
+import (
+    "github.com/edoardo849/apex-aws-signer"
+    "github.com/apex/log"
+    "github.com/aws/aws-sdk-go/service/elasticsearchservice"
+    "gopkg.in/olivere/elastic.v3"
+)
+
+// Example For ElasticSearch
+transport := signer.NewTransport(s, elasticsearchservice.ServiceName)
+
+// This is optional, "ctx" is the *apex.Context
+transport.Logger = ctxLogger
+ctxLogger := log.WithField("requestID", ctx.RequestID)
+
+httpClient := &http.Client{
+    Transport: transport,
+}
+// Use the client with Olivere's elastic client
+client, err := elastic.NewClient(
+    elastic.SetSniff(false),
+    elastic.SetURL("your-aws-es-endpoint"),
+    elastic.SetScheme("https"),
+    elastic.SetHttpClient(httpClient),
+)
+```
