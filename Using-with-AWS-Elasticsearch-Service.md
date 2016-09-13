@@ -88,11 +88,12 @@ import (
     "github.com/edoardo849/apex-aws-signer"
     "github.com/apex/log"
     "github.com/aws/aws-sdk-go/service/elasticsearchservice"
+    "github.com/aws/aws-sdk-go/aws/session"
     "gopkg.in/olivere/elastic.v3"
 )
 
 // Example For ElasticSearch
-transport := signer.NewTransport(s, elasticsearchservice.ServiceName)
+transport := signer.NewTransport(session.New(&aws.Config{Region: aws.String("aws-region")}), elasticsearchservice.ServiceName)
 
 // This is optional, "ctx" is the *apex.Context
 transport.Logger = ctxLogger
