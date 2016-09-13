@@ -96,8 +96,7 @@ import (
 transport := signer.NewTransport(session.New(&aws.Config{Region: aws.String("aws-region")}), elasticsearchservice.ServiceName)
 
 // This is optional, "ctx" is the *apex.Context
-transport.Logger = ctxLogger
-ctxLogger := log.WithField("requestID", ctx.RequestID)
+transport.Logger = log.WithField("requestID", ctx.RequestID)
 
 httpClient := &http.Client{
     Transport: transport,
