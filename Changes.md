@@ -8,7 +8,7 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ## Versions
 
-**Notice that the master branch in Elastic is defunct! You will see `release-branch.v<X>` on GitHub, where `<X>` is the current version of Elastic (`release-branch.v5` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [gopkg.in](https://gopkg.in).**
+**Notice that the master branch in Elastic is defunct! Development on the different version happens on branches that follow the `release-branch.v<X>` pattern, where `<X>` is the current version of Elastic (`release-branch.v5` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [gopkg.in](https://gopkg.in).**
 
 Here's the version matrix:
 
