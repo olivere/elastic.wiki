@@ -18,7 +18,7 @@ Under the hood, a simple client is simply a stripped down, differently configure
 
 ## How do I create a client?
 
-That's very simple. Let's assume you have a) Elasticsearch installed and running with its default settings (i.e. available at `http://127.0.0.1:9200`) and b) you got Elastic by running `go get gopkg.in/olivere/elastic.v2` (for Elasticsearch 1.x) or `go get gopkg.in/olivere/elastic.v3` (for Elasticsearch 2.x) on the command line, all you need to do is:
+That's very simple. Let's assume you have a) Elasticsearch installed and running with its default settings (i.e. available at `http://127.0.0.1:9200`) and b) you got Elastic by running `go get gopkg.in/olivere/elastic.v2` (for Elasticsearch 1.x), `go get gopkg.in/olivere/elastic.v3` (for Elasticsearch 2.x) or `go get gopkg.in/olivere/elastic.v5` (for Elasticsearch 5.x) on the command line, all you need to do is:
 
 ```go
 // Import net/http and elastic
