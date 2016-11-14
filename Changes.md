@@ -47,7 +47,7 @@ Notice that there are a lot of [breaking changes in Elasticsearch 2.0](https://w
 
 ### Version 2.0
 
-Elastic 2.0 targets Elasticsearch 1.x and published via [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2). It will be actively maintained in parallel to version 3.0.
+Elastic 2.0 targets Elasticsearch 1.x and published via [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2). It is deprecated and will only receive critical fixes.
 
 ### Version 1.0
 
