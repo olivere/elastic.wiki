@@ -30,6 +30,9 @@ import (
 
   // Use this for Elasticsearch 2.x:
   "gopkg.in/olivere/elastic.v3"
+
+  // Use this for Elasticsearch 5.x:
+  "gopkg.in/olivere/elastic.v5"
 )
 
 ...
