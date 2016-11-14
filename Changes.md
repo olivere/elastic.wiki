@@ -8,12 +8,13 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ## Versions
 
-**Notice that the master branch always refers to the latest version of Elastic. If you want to use stable versions of Elastic, you should use the packages released via [gopkg.in](https://gopkg.in).**
+**Notice that the master branch in Elastic is defunct! You will see `release-branch.v<X>` on GitHub, where `<X>` is the current version of Elastic (`release-branch.v5` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [gopkg.in](https://gopkg.in).**
 
 Here's the version matrix:
 
 Elasticsearch version | Elastic version | Package URL
 ----------------------|-----------------|------------
+5.x                   | 5.0             | [`gopkg.in/olivere/elastic.v5`](https://gopkg.in/olivere/elastic.v5) ([source](https://github.com/olivere/elastic/tree/release-branch.v5) [doc](http://godoc.org/gopkg.in/olivere/elastic.v5))
 2.x                   | 3.0             | [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) ([source](https://github.com/olivere/elastic/tree/release-branch.v3) [doc](http://godoc.org/gopkg.in/olivere/elastic.v3))
 1.x                   | 2.0             | [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) ([source](https://github.com/olivere/elastic/tree/release-branch.v2) [doc](http://godoc.org/gopkg.in/olivere/elastic.v2))
 0.9-1.3               | 1.0             | [`gopkg.in/olivere/elastic.v1`](https://gopkg.in/olivere/elastic.v1) ([source](https://github.com/olivere/elastic/tree/release-branch.v1) [doc](http://godoc.org/gopkg.in/olivere/elastic.v1))
