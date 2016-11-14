@@ -33,6 +33,12 @@ Then you use it via the following import path:
 import "gopkg.in/olivere/elastic.v2"
 ```
 
+### Version 5.0
+
+Elastic 5.0 targets Elasticsearch 5.0 and later. Elasticsearch 5.0.0 was [released on 26th October 2016](https://www.elastic.co/blog/elasticsearch-5-0-0-released).
+
+Notice that there are a lot of [breaking changes in Elasticsearch 5.0](https://www.elastic.co/guide/en/elasticsearch/reference/5.0/breaking-changes-5.0.html).
+
 ### Version 3.0
 
 Elastic 3.0 targets Elasticsearch 2.0 and later. Elasticsearch 2.0.0 was [released on 28th October 2015](https://www.elastic.co/blog/elasticsearch-2-0-0-released).
