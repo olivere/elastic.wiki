@@ -6,22 +6,21 @@ You can provide one or more URLs to `NewClient(...)` that Elastic will use to co
 
 Elastic comes in different versions: E.g. there is one for Elasticsearch 1.x, one for Elasticsearch 2.x and another for Elasticsearch 5.x. You need to use the right combination of Elastic and Elasticsearch.
 
-### Elasticsearch 1.x
+### Elasticsearch 5.x
 
-If you have Elasticsearch 1.x (e.g. 1.7.5) installed, you must use Elastic version 2. Here's what you need to do:
+If you have Elasticsearch 5.x (e.g. 5.0.0) installed, you must use Elastic version 5 (yes, they're finally aligned). Here's what you need to do:
 
-1. `go get gopkg.in/olivere/elastic.v2`
-2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
+1. `go get gopkg.in/olivere/elastic.v5`
+2. Use `"gopkg.in/olivere/elastic.v5"` as your import path.
 
-Example:
 
 ```go
-// Create a client for Elasticsearch 1.x
+// Create a client for Elasticsearch 5.x
 
 import (
   "net/http"
 
-  "gopkg.in/olivere/elastic.v2"
+  "gopkg.in/olivere/elastic.v5" // Notice the v5 here!
 )
 
 ...
@@ -61,22 +60,22 @@ if err != nil {
 ...
 ```
 
+### Elasticsearch 1.x
 
-### Elasticsearch 5.x
+If you have Elasticsearch 1.x (e.g. 1.7.5) installed, you must use Elastic version 2. Here's what you need to do:
 
-If you have Elasticsearch 5.x (e.g. 5.0.0) installed, you must use Elastic version 5 (yes, they're finally aligned). Here's what you need to do:
+1. `go get gopkg.in/olivere/elastic.v2`
+2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
 
-1. `go get gopkg.in/olivere/elastic.v5`
-2. Use `"gopkg.in/olivere/elastic.v5"` as your import path.
-
+Example:
 
 ```go
-// Create a client for Elasticsearch 5.x
+// Create a client for Elasticsearch 1.x
 
 import (
   "net/http"
 
-  "gopkg.in/olivere/elastic.v5" // Notice the v5 here!
+  "gopkg.in/olivere/elastic.v2"
 )
 
 ...
