@@ -2,7 +2,7 @@ A [client](/olivere/elastic/wiki/Client) uses a sniffing process to find all nod
 
 When you create a new client with `elastic.NewClient(...)`, it starts a sniffing process. The sniffing process invokes the [Cluster Nodes Info API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/cluster-nodes-info.html#cluster-nodes-info) on all provided URLs. If you did not specify a URL to connect to in `NewClient(...)`, the default URL of `http://127.0.0.1:9200` is used.
 
-Here's what the Cluster Nodes Info API of Elasticsearch returns when successful:
+Here's what the Cluster Nodes Info API of Elasticsearch returns when successful (newer versions of Elasticsearch look slightly different):
 
 ```sh
 $ curl -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
