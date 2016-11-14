@@ -4,11 +4,11 @@ You can provide one or more URLs to `NewClient(...)` that Elastic will use to co
 
 ## Do you use the right version of Elastic?
 
-Elastic currently comes in two versions: One for Elasticsearch 1.x and another for Elasticsearch 2.x. You need to use the right combination of Elastic and Elasticsearch.
+Elastic comes in different versions: E.g. there is one for Elasticsearch 1.x, one for Elasticsearch 2.x and another for Elasticsearch 5.x. You need to use the right combination of Elastic and Elasticsearch.
 
 ### Elasticsearch 1.x
 
-If you have Elasticsearch 1.x (e.g. 1.7.4) installed, you must use Elastic version 2. Here's what you need to do:
+If you have Elasticsearch 1.x (e.g. 1.7.5) installed, you must use Elastic version 2. Here's what you need to do:
 
 1. `go get gopkg.in/olivere/elastic.v2`
 2. Use `"gopkg.in/olivere/elastic.v2"` as your import path.
@@ -36,7 +36,7 @@ if err != nil {
 
 ### Elasticsearch 2.x
 
-If you have Elasticsearch 2.x (e.g. 2.1.1) installed, you must use Elastic version 3. Here's what you need to do:
+If you have Elasticsearch 2.x (e.g. 2.4.1) installed, you must use Elastic version 3. Here's what you need to do:
 
 1. `go get gopkg.in/olivere/elastic.v3`
 2. Use `"gopkg.in/olivere/elastic.v3"` as your import path.
@@ -61,9 +61,37 @@ if err != nil {
 ...
 ```
 
+
+### Elasticsearch 5.x
+
+If you have Elasticsearch 5.x (e.g. 5.0.0) installed, you must use Elastic version 5 (yes, they're finally aligned). Here's what you need to do:
+
+1. `go get gopkg.in/olivere/elastic.v5`
+2. Use `"gopkg.in/olivere/elastic.v5"` as your import path.
+
+
+```go
+// Create a client for Elasticsearch 5.x
+
+import (
+  "net/http"
+
+  "gopkg.in/olivere/elastic.v5" // Notice the v5 here!
+)
+
+...
+// Create a client
+client, err := elastic.NewClient()
+if err != nil {
+  // Handle error
+  panic(err)
+}
+...
+```
+
 ### What about the GitHub repository?
 
-**Do not use the import path from the GitHub repository unless you know what you're doing.** It's for people who want to hack on and contribute to Elastic. The code released on [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) and [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) is considered stable and is the import path of choice for end-users.
+**Do not use the import path from the GitHub repository unless you know what you're doing.** It's for people who want to hack on and contribute to Elastic. The code released on [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2), [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) and [`gopkg.in/olivere/elastic.v5`](https://gopkg.in/olivere/elastic.v5) is considered stable and is the import path of choice for end-users.
 
 ## How to figure out connection problems?
 
@@ -71,7 +99,7 @@ When [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) is enabled (th
 
 Now most connection problems get reported because Elastic either cannot invoke the Nodes Info API or the Nodes Info API reports back `IP:port` combinations that are not accessible to Elastic. E.g. Docker sometimes returns internal `IP:port` combinations. Unfortunately those internal `IP:port` combinations are only accessible from within the Docker container and inaccessible from the outside (where Elastic is running). If that happens you need to change the [network bindings](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html) of Elasticsearch to bind to externally accessible network interfaces. There's a [separate page on Docker](https://github.com/olivere/elastic/wiki/Docker) as well.
 
-Here's what the Nodes Info API typically returns and what Elastic uses to find the `IP:port` combination of the nodes of a cluster:
+Here's what the Nodes Info API typically returns and what Elastic uses to find the `IP:port` combination of the nodes of a cluster (newer versions slightly changed the returned values):
 
 ```bash
 $ curl -s -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
