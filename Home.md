@@ -34,6 +34,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
 * [Docker](/olivere/elastic/wiki/Docker)
 * [App Engine](/olivere/elastic/wiki/App Engine)
 * [AWS Elasticsearch Service](/olivere/elastic/wiki/Using-with-AWS-Elasticsearch-Service)
+* [Examples](/olivere/elastic/wiki/Examples)
 * FAQ
   * [Ping a node](/olivere/elastic/wiki/Ping)
   * [Listing all indices](/olivere/elastic/wiki/IndexNames)
