@@ -38,7 +38,7 @@ If you don't want sniffing, you can disable it when creating a client:
 client, err := elastic.NewClient(elastic.SetSniff(false))
 ```
 
-**Sniffing callback**
+### Sniffing callback
 
 You can use the `elastic.SetSniffCallback(...)` option to get a hook into the sniffing process. The callback will be invoked whenever a new node will be found. You, as the implementor, can then decide whether the newly found node will get requests from Elastic. One use case of this feature is to only send requests to powerful nodes. Here's an example of using a sniffing callback (see also [`elastic.NodesInfoNode`](https://github.com/olivere/elastic/blob/release-branch.v5/nodes_info.go#L136):
 
