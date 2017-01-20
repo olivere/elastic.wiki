@@ -4,6 +4,8 @@ Since the release of **v1.2.0** of the [AWS SDK for Go](https://github.com/aws/a
 
 To install the package, simply `go get github.com/sha1sum/aws_signing_client`
 
+As of Jan 19th, 2017 the `aws_signing_client` has an issue which causes 403 errors. This PR fixes the problem: https://github.com/sha1sum/aws_signing_client/pull/3
+
 ## Example Usage
 
 ```go
