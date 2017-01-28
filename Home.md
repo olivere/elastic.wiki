@@ -14,6 +14,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Connection problems](/olivere/elastic/wiki/Connection-Problems)
   * [Requests](/olivere/elastic/wiki/Requests)
   * [Logging](/olivere/elastic/wiki/Logging)
+  * [Retrier and Backoff](/olivere/elastic/wiki/Retrier-and-Backoff)
   * [Decoder](/olivere/elastic/wiki/Decoder)
   * [HTTP Transport](/olivere/elastic/wiki/HttpTransport), e.g. for authentication
 * [Errors](/olivere/elastic/wiki/Errors)
