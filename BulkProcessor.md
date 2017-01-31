@@ -1,7 +1,5 @@
 # Bulk Processor
 
-**Warning: The BulkProcessor is still considered experimental. The API might change considerably. Feedback welcome.**
-
 A Bulk Processor is a service that can be started to receive bulk requests and commit them to Elasticsearch in the background. It is similar to the [BulkProcessor in the Java Client API](https://www.elastic.co/guide/en/elasticsearch/client/java-api/2.1/java-docs-bulk-processor.html) but has some conceptual differences.
 
 ## Setup
@@ -25,18 +23,20 @@ client, err := elastic.NewClient()
 if err != nil { ... }
 
 // Setup a bulk processor
-p, err := client.BulkProcessor().Name("MyBackgroundWorker-1").Workers(2).Do()
+p, err := client.BulkProcessor().Name("MyBackgroundWorker-1").Workers(2).Do(context.Background())
 if err != nil { ... }
 ```
 
-Notice that the `Do` method actually spins up some goroutines. If you want to safely clean up, you need to call `Close` on the bulk processor. The bulk processor implements the `io.Closer` interface, so you can eventually wrap it with other resources that need cleanup when your application stops. Here's an example of starting and stopping:
+Notice that the `Do` method actually spins up some goroutines. If you want to safely clean up, you need to call `Close` on the bulk processor. You can pass a `context.Context` into the `Do` func. Notice that in contrast to other services, this context is used by the workers in a long-running manner. It will be passed into e.g. the Bulk API calls.
+
+The bulk processor implements the `io.Closer` interface, so you can eventually wrap it with other resources that need cleanup when your application stops. Here's an example of starting and stopping:
 
 ```go
 client, err := elastic.NewClient()
 if err != nil { ... }
 
 // Setup a bulk processor
-p, err := client.BulkProcessor().Name("MyBackgroundWorker-1").Workers(2).Do()
+p, err := client.BulkProcessor().Name("MyBackgroundWorker-1").Workers(2).Do(context.Background())
 if err != nil { ... }
 
 // ... Do some work here
@@ -91,7 +91,7 @@ p, err := client.BulkProcessor().
     BulkActions(1000).              // commit if # requests >= 1000
     BulkSize(2 << 20).              // commit if size of requests >= 2 MB
     FlushInterval(30*time.Second).  // commit every 30s
-    Do()
+    Do(context.Background())
 if err != nil { ... }
 ```
 
@@ -109,7 +109,7 @@ if err != nil { ... }
 p, err := client.BulkProcessor().
     Name("MyBackgroundWorker-1").
     Workers(2).
-    Do()
+    Do(context.Background())
 if err != nil { ... }
 
 // ... Do some work here ...
@@ -154,7 +154,7 @@ if err != nil { ... }
 p, err := client.BulkProcessor().
     Name("MyBackgroundWorker-1").
     Stats(true).                   // enable collecting stats
-    Do()
+    Do(context.Background())
 if err != nil { ... }
 
 // ... Do some work here ...
@@ -202,7 +202,7 @@ p, err := client.BulkProcessor().
     BulkSize(2 << 20).              // commit if size of requests >= 2 MB
     FlushInterval(30*time.Second).  // commit every 30s
     Stats(true).                    // collect stats
-    Do()
+    Do(context.Background())
 if err != nil { ... }
 ```
 
@@ -215,7 +215,7 @@ You are responsible for flushing/closing the bulk processor before your applicat
 Use e.g. the following pattern to ensure that the bulk processor flushes all documents before the application quits.
 
 ```go
-p, err := elastic.NewBulkProcessor()...Do()
+p, err := elastic.NewBulkProcessor()...Do(context.Background())
 if err != nil {
   return err
 }
