@@ -19,7 +19,7 @@ Elastic then calls `Retry` on the `Retrier`, passing along information it has ab
 Retry then needs to return three parameters:
 
 - A `time.Duration` which specifies the time to wait until the next request
-- A `bool` which indicates whether to continue with retries, i.e. use `true` to stop retries
+- A `bool` which indicates whether to continue with retries, i.e. use `false` to stop retries
 - An `error` which, if non-nil, will stop retrying immediately and will be returned to the service that called into `PerformRequest` in the first place
 
 To calculate a time-to-wait, elastic comes with a list of [Backoff implementations](https://github.com/olivere/elastic/blob/release-branch.v5/backoff.go). All of these implementations are designed following [github.com/cenkalti/backoff](https://github.com/cenkalti/backoff). We have:
