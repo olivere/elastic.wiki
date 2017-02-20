@@ -16,9 +16,9 @@ If you don't configure your Elasticsearch inside Docker, the sniffing process wo
 
 For convenience, I've [created a repository](https://github.com/olivere/elastic-with-docker) that you can use as an example on how to use Elastic with Docker / Docker Compose.
 
-# Running Elasticsearch in Docker for Mac
+# Running Elasticsearch in Docker
 
-The repository has a list of scripts that you can use to run Elasticsearch in Docker for Mac (other untested). E.g. Elastic version 5 comes with [`./run-es-5.2.1.sh`](https://github.com/olivere/elastic/blob/release-branch.v5/run-es-5.2.1.sh) which starts Elasticsearch version 5.2.1 with the configuration files set located at [`./config`](https://github.com/olivere/elastic/tree/release-branch.v5/config). Please review these files and settings if you run into trouble with Docker and Elasticsearch.
+The repository has a list of scripts that you can use to run Elasticsearch in e.g. Docker for Mac (other untested). E.g. Elastic version 5 comes with [`./run-es-5.2.1.sh`](https://github.com/olivere/elastic/blob/release-branch.v5/run-es-5.2.1.sh) which starts Elasticsearch version 5.2.1 with the configuration files set located at [`./config`](https://github.com/olivere/elastic/tree/release-branch.v5/config). Please review these files and settings if you run into trouble with Docker and Elasticsearch.
 
 # Reports from a user
 
