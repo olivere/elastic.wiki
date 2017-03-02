@@ -6,7 +6,7 @@ To install the package, simply `go get github.com/sha1sum/aws_signing_client`
 
 As of Jan 19th, 2017 the `aws_signing_client` has an issue which causes 403 errors. This PR fixes the problem: https://github.com/sha1sum/aws_signing_client/pull/3
 
-Note: For now, you may wish to use https://github.com/deoxxa/aws_signing_client
+For now, you may wish to use https://github.com/deoxxa/aws_signing_client
 
 ## Example Usage
 
