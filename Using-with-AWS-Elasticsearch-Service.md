@@ -6,6 +6,8 @@ To install the package, simply `go get github.com/sha1sum/aws_signing_client`
 
 As of Jan 19th, 2017 the `aws_signing_client` has an issue which causes 403 errors. This PR fixes the problem: https://github.com/sha1sum/aws_signing_client/pull/3
 
+Note: For now, you may wish to use https://github.com/deoxxa/aws_signing_client
+
 ## Example Usage
 
 ```go
@@ -36,6 +38,8 @@ func newElasticClient(creds *credentials.Credentials) (*elastic.Client, error) {
 AWS Elasticsearch Service occasionally does not return the node details needed by Elastic for [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) purposes. You can try leaving sniffing enabled, but if you find that `ErrNoClient` errors are cropping up unexpectedly upon client creation, you may want to disable it. [Health checks for the cluster](https://github.com/olivere/elastic/wiki/Healthcheck) should still operate as normal.
 
 # Alternatives
+
+Note: These may no longer work with more recent versions of Elasticsearch and changes in AWS.
 
 ## Roll your own `http.Transport`
 
