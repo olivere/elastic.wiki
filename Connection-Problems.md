@@ -128,4 +128,5 @@ $ curl -s -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
 
 You can see that the `http_address` field contains the `IP:port` combination of the node. If you can curl this address from the server that Elastic runs on, there shouldn't be any connection problems.
 
+If you've turned sniffing off and you still can't connect to elasticsearch, verify that you have `http://` as part of your URL. Using something like `localhost:9200` won't work, you need `http://localhost:9200`.
 
