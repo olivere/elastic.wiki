@@ -1,6 +1,6 @@
 This page describes what to do when you cannot get Elastic to connect to an Elasticsearch node or cluster.
 
-You can provide one or more URLs to `NewClient(...)` that Elastic will use to connect to a node/a cluster. On startup, Elastic will make sure to have at least one working connection. If Elastic does not find an active connection, `NewClient(...)` will fail straight away with a connection error (check with `elastic.IsConnErr(err)`).
+You can provide one or more URLs to `NewClient(...)` that Elastic will use to connect to a node/a cluster. On startup, Elastic will make sure to have at least one working connection. If Elastic does not find an active connection, `NewClient(...)` will fail straight away with a connection error (check with `elastic.IsConnErr(err)`). See also: [Connection errors](/olivere/elastic/wiki/Connection-Errors).
 
 ## Do you use the right version of Elastic?
 
