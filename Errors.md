@@ -14,5 +14,6 @@ if err != nil {
 }
 ```
 
+See also: [Connection errors](/olivere/elastic/wiki/Connection-Errors).
 
 
