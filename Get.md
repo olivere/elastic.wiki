@@ -6,7 +6,7 @@ get1, err := client.Get().
     Index("twitter").
     Type("tweet").
     Id("1").
-    Do()
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
