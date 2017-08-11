@@ -34,12 +34,12 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
 * [Query DSL](/olivere/elastic/wiki/QueryDSL)
 * [Reindexing](/olivere/elastic/wiki/Reindexer)
 * [Docker](/olivere/elastic/wiki/Docker)
-* [App Engine](/olivere/elastic/wiki/App Engine)
+* [App Engine](/olivere/elastic/wiki/App-Engine)
 * [AWS Elasticsearch Service](/olivere/elastic/wiki/Using-with-AWS-Elasticsearch-Service)
 * [Examples](/olivere/elastic/wiki/Examples)
 * FAQ
   * [Ping a node](/olivere/elastic/wiki/Ping)
   * [Listing all indices](/olivere/elastic/wiki/IndexNames)
-  * [Listing all indices of an alias](/olivere/elastic/wiki/IndexNamesByAlias)
+  * [Listing all indices of an alias](/olivere/elastic/wiki/Listing-all-indices-of-an-alias)
   * [Programmatically determining Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
 
