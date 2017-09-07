@@ -65,14 +65,11 @@ func main() {
 
 			// Send the hits to the hits channel
 			for _, hit := range results.Hits.Hits {
-				hits <- *hit.Source
-			}
-
-			// Check if we need to terminate early
-			select {
-			default:
-			case <-ctx.Done():
-				return ctx.Err()
+				select {
+				case hits <- *hit.Source:
+				case <-ctx.Done():
+					return ctx.Err()
+				}
 			}
 		}
 	})
