@@ -42,6 +42,7 @@ if err != nil {
   // Handle error
   panic(err)
 }
+defer client.Stop()
 ...
 ```
 
@@ -56,6 +57,7 @@ if err != nil {
   // Handle error
   panic(err)
 }
+defer client.Stop()
 ```
 
 If the parameters to `NewClient` seem strange, [read this article](http://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis) by Dave Cheney for how it works and why it's useful.
@@ -69,6 +71,7 @@ if err != nil {
   // Handle error
   panic(err)
 }
+defer client.Stop()
 ```
 
 If you tried all of the things above but keep getting an error such as `No Elastic node is available`, see the [Connection Problems](/olivere/elastic/wiki/Connection-Problems) page for possible resolution.
