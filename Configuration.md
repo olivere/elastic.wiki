@@ -11,7 +11,7 @@ Elastic comes with the following configuration settings:
 * `SetHealthcheckTimeout(time.Duration)` is the timeout for health checks (default is 1 second).
 * `SetHealthcheckTimeoutStartup(time.Duration)` is the health check timeout used while creating a new client. It is typically larger than health check timeout and might help on slow startup (default is 5 seconds).
 * `SetHealthcheckInterval(time.Duration)` specifies the interval between two health checks (default is 60 seconds).
-* `SetMaxRetries(int)` specifies the maximum number of retries for a single HTTP request before giving up (default is 0). If you set it to zero, there will be no retries. (**Deprecated: Use `SetRetrier(...)` instead.**)
+* `SetMaxRetries(int)` specifies the maximum number of retries for a single HTTP request before giving up (default is 0). If you set it to zero, there will be no retries. Use `SetRetrier(...)` for more complex scenarios.
 * `SetDecoder(elastic.Decoder)` allows you to set your own decoder for JSON messages from Elasticsearch (default is `&elastic.DefaultDecoder{}`).
 * `SetErrorLog(*log.Logger)` sets the logger to use for error messages (default is nil). The error log will contain e.g. messages about nodes joining the cluster or marked as dead.
 * `SetInfoLog(*log.Logger)` sets the logger to use for informational messages (default is nil). The info log will contain e.g. requests and their response time.
