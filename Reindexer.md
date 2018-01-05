@@ -27,7 +27,7 @@ if err != nil { ... }
 
 src := elastic.NewReindexSource().Index("source_index")
 dst := elastic.NewReindexDestination().Index("target_index")
-res, err := client.Reindex().Source(src).Destination(dst).Refresh(true).Do()
+res, err := client.Reindex().Source(src).Destination(dst).Refresh("true").Do(context.Background())
 if err != nil { ... }
 fmt.Printf("Reindexed a total of %d documents\n", res.Total)
 ```
