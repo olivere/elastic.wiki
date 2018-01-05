@@ -8,6 +8,19 @@ The Reindex API in Elasticsearch 2.3.0+ is [documented here](https://www.elastic
 
 Here's an example of using the Reindex API with Elastic:
 
+elastic.v3
+```go
+client, err := elastic.NewClient()
+if err != nil { ... }
+
+src := elastic.NewReindexSource().Index("source_index")
+dst := elastic.NewReindexDestination().Index("target_index")
+res, err := client.ReindexTask().Source(src).Destination(dst).Refresh(true).Do()
+if err != nil { ... }
+fmt.Printf("Reindexed a total of %d documents\n", res.Total)
+```
+
+elastic.v5+
 ```go
 client, err := elastic.NewClient()
 if err != nil { ... }
@@ -18,6 +31,7 @@ res, err := client.Reindex().Source(src).Destination(dst).Refresh(true).Do()
 if err != nil { ... }
 fmt.Printf("Reindexed a total of %d documents\n", res.Total)
 ```
+
 
 The tests in [`reindex_test.go`](https://github.com/olivere/elastic/blob/release-branch.v3/reindex_test.go) illustrate how to use the API in detail.
 
