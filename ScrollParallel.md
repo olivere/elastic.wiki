@@ -72,6 +72,7 @@ func main() {
 				}
 			}
 		}
+		return nil
 	})
 
 	// 2nd goroutine receives hits and deserializes them.
