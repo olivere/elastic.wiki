@@ -25,7 +25,8 @@ mapping := `{
 	}
 }`
 
-createIndex, err := client.CreateIndex("twitter").BodyString(mapping).Do()
+ctx := context.Background()
+createIndex, err := client.CreateIndex("twitter").BodyString(mapping).Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
