@@ -2,7 +2,8 @@ The `Ping` service connects to an Elasticsearch server (`http://127.0.0.1:9200` 
 
 ```go
 // Ping the Elasticsearch server to get e.g. the version number
-info, code, err := client.Ping().Do()
+ctx := context.Background()
+info, code, err := client.Ping().Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
@@ -15,7 +16,7 @@ fmt.Printf("Elasticsearch returned with code %d and version %s", code, info.Vers
 So to use the `PingService` in v2 correctly, specify the URL directly:
 
 ```go
-info, code, err := client.Ping().URL("<es-node-url>").Do()
+info, code, err := client.Ping().URL("<es-node-url>").Do(ctx)
 ...
 ```
 
@@ -27,7 +28,7 @@ As this is probably the no. 1 question asked via GitHub issues, the behavior of 
 
 ```go
 // Always specify the URL with elastic.v3
-info, code, err := client.Ping("<es-node-url>").Do()
+info, code, err := client.Ping("<es-node-url>").Do(ctx)
 ...
 ```
 
