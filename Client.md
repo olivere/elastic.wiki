@@ -33,6 +33,9 @@ import (
 
   // Use this for Elasticsearch 5.x:
   "gopkg.in/olivere/elastic.v5"
+
+  // Use this for Elasticsearch 6.x:
+  "github.com/olivere/elastic"
 )
 
 ...
@@ -62,7 +65,7 @@ defer client.Stop()
 
 If the parameters to `NewClient` seem strange, [read this article](http://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis) by Dave Cheney for how it works and why it's useful.
 
-If you have an Elasticsearch cluster with several nodes, you can provide a list of URLs to connect to. However, this is not necessary as Elastic will automatically figure out all nodes in your cluster for you automatically (see [sniffing](/olivere/elastic/wiki/Sniffing)).
+If you have an Elasticsearch cluster with several nodes, you can provide a list of URLs to connect to. However, this is not necessary as Elastic will automatically figure out all nodes in your cluster for you automatically (see [sniffing](/olivere/elastic/wiki/Sniffing)). Disable the sniffing feature if you don't want Elastic to try to add new nodes and remove unhealthy nodes from the cluster.
 
 ```go
 // Create a client and connect to nodes http://127.0.0.1:9200 and http://127.0.0.1:9201
