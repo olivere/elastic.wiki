@@ -2,6 +2,7 @@ The `Get` service retrieves a document from an index.
 
 ```go
 // Get tweet with specified ID
+ctx := context.Background()
 get1, err := client.Get().
     Index("twitter").
     Type("tweet").
