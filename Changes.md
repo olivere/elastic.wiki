@@ -8,12 +8,13 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ## Versions
 
-**Notice that the master branch in Elastic is defunct! Development on the different versions happens on branches that follow the `release-branch.v<X>` pattern, where `<X>` is the current version of Elastic (`release-branch.v5` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [gopkg.in](https://gopkg.in).**
+**Notice that the master branch in Elastic is defunct! Development on the different versions happens on branches that follow the `release-branch.v<X>` pattern, where `<X>` is the current version of Elastic (`release-branch.v6` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [github.com/olivere/elastic](https://github.com/olivere/elastic) (for v6) and [gopkg.in](https://gopkg.in) (for v1-v5).**
 
 Here's the version matrix:
 
 Elasticsearch version | Elastic version | Package URL
 ----------------------|-----------------|------------
+6.x                   | 6.0             | [`github.com/olivere/elastic`](https://github.com/olivere/elastic) ([source](https://github.com/olivere/elastic/tree/release-branch.v6) [doc](http://godoc.org/github.com/olivere/elastic))
 5.x                   | 5.0             | [`gopkg.in/olivere/elastic.v5`](https://gopkg.in/olivere/elastic.v5) ([source](https://github.com/olivere/elastic/tree/release-branch.v5) [doc](http://godoc.org/gopkg.in/olivere/elastic.v5))
 2.x                   | 3.0             | [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) ([source](https://github.com/olivere/elastic/tree/release-branch.v3) [doc](http://godoc.org/gopkg.in/olivere/elastic.v3))
 1.x                   | 2.0             | [`gopkg.in/olivere/elastic.v2`](https://gopkg.in/olivere/elastic.v2) ([source](https://github.com/olivere/elastic/tree/release-branch.v2) [doc](http://godoc.org/gopkg.in/olivere/elastic.v2))
@@ -21,7 +22,7 @@ Elasticsearch version | Elastic version | Package URL
 
 **Example:**
 
-You have Elasticsearch 1.7.3 installed and want to use Elastic. As listed above, you should use Elastic 2.0. So you first install Elastic 2.0.
+You have Elasticsearch 1.7.6 installed and want to use Elastic. As listed above, you should use Elastic 2.0. So you first install Elastic 2.0.
 
 ```sh
 $ go get gopkg.in/olivere/elastic.v2
@@ -32,6 +33,12 @@ Then you use it via the following import path:
 ```go
 import "gopkg.in/olivere/elastic.v2"
 ```
+
+### Version 6.0
+
+Elastic 6.0 targets Elasticsearch 6.0 and later. Elasticsearch 6.0.0 was [released on 14th November 2017](https://www.elastic.co/blog/elasticsearch-6-0-0-released).
+
+Here is the list of [breaking changes in Elasticsearch 6.0](https://www.elastic.co/guide/en/elasticsearch/reference/6.0/breaking-changes-6.0.html).
 
 ### Version 5.0
 
