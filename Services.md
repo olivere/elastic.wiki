@@ -27,6 +27,6 @@ if !exists {
 * [Flush](/olivere/elastic/wiki/Flush)
 * [Search](/olivere/elastic/wiki/Search)
 * [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
-
+* [Bulk processor](/olivere/elastic/wiki/BulkProcessor)
 
  
