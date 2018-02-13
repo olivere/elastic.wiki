@@ -34,7 +34,7 @@ if bulkRequest.NumberOfActions() != 4 {
 }
 
 // Do sends the bulk requests to Elasticsearch
-bulkResponse, err := bulkRequest.Do()
+bulkResponse, err := bulkRequest.Do(context.Background())
 if err != nil {
   // ...
 }
