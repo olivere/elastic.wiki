@@ -14,5 +14,5 @@ Nodes that successfully executed a request are automatically marked as "healthy"
 
 ## How do I configure retries?
 
-You can use `client.SetMaxRetries(...)` to set the number of times Elastic should retry a failing request. You can set it to zero to disable retry (the default).
+You can use `client.SetRetrier(...)` to specify a [custom retry and backoff](https://github.com/olivere/elastic/wiki/Retrier-and-Backoff) algorithm.
 
