@@ -62,5 +62,3 @@ elastic.SetTraceLog(log.New(os.Stderr, "[[ELASTIC]]", 0))))
 ```
 
 will enable data outputs.
-
-If you want more control over what to log and where to log, you might be interested in implementing your custom [Retrier](/olivere/elastic/wiki/Retrier-and-Backoff).
