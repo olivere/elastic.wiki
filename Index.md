@@ -13,13 +13,14 @@ type tweet struct {
 }
 
 // Index a tweet (using JSON serialization)
+ctx := context.Background()
 tweet1 := Tweet{User: "olivere", Message: "Take Five", Retweets: 0}
 put1, err := client.Index().
     Index("twitter").
     Type("tweet").
     Id("1").
     BodyJson(tweet1).
-    Do()
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
@@ -33,7 +34,7 @@ put2, err := client.Index().
     Type("tweet").
     Id("2").
     BodyString(tweet2).
-    Do()
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
