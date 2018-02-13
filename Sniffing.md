@@ -44,7 +44,7 @@ You can use the `elastic.SetSniffCallback(...)` option to get a hook into the sn
 
 ```go
 callback := func(node *elastic.NodesInfoNode) bool {
-    // You can e.g. check node.Attributes to decide if the node will get requests
+    // You can e.g. check node.Attributes to decide if the node will receive requests
     if _, found := node.Attributes["ignore-in-elastic"]; found {
         return false
     }
