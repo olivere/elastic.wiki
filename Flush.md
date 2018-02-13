@@ -2,7 +2,8 @@ The `Flush` service allows to flush one or more indices. The flush process of an
 
 ```go
 // Flush to make sure the documents got written.
-_, err = client.Flush().Index("twitter").Do()
+ctx := context.Background()
+_, err = client.Flush().Index("twitter").Do(ctx)
 if err != nil {
     panic(err)
 }
