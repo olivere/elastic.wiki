@@ -4,7 +4,7 @@ Services usually come with a variety of methods to prepare the query and a `Do` 
 Elasticsearch REST interface and return a response. Here is an example of the `IndexExists` service that checks if a given index already exists.
 
 ```go
-exists, err := client.IndexExists("twitter").Do()
+exists, err := client.IndexExists("twitter").Do(context.Background())
 if err != nil {
     // Handle error
 }
