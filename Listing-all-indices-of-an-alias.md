@@ -6,7 +6,7 @@ Use the following snippet to list all indices of an alias.
 // IndexNamesByAlias returns a list of index names that are
 // associated by the given aliasName.
 func IndexNamesByAlias(aliasName string) ([]string, error) {
-  res, err := client.Aliases().Index("_all").Do()
+  res, err := client.Aliases().Index("_all").Do(context.Background())
   if err != nil {
     return nil, err
   }
