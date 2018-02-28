@@ -134,19 +134,34 @@ $ curl -s -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
 
 ```json
 {
+  "_nodes" : {
+    "total" : 1,
+    "successful" : 1,
+    "failed" : 0
+  },
   "cluster_name" : "elasticsearch",
   "nodes" : {
-    "ULKrjqidS_SvgqYgl24JhQ" : {
-      "name" : "Medusa",
-      "transport_address" : "inet[localhost/127.0.0.1:9300]",
-      "host" : "aero",
-      "ip" : "192.168.1.2",
-      "version" : "1.7.1",
-      "build" : "b88f43f",
-      "http_address" : "inet[/127.0.0.1:9200]",
+    "v9vBH0xXQ1-GZw-bOfxlFQ" : {
+      "name" : "v9vBH0x",
+      "transport_address" : "127.0.0.1:9300",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "version" : "5.6.8",
+      "build_hash" : "688ecce",
+      "roles" : [
+        "master",
+        "data",
+        "ingest"
+      ],
+      "attributes" : {
+        "ml.max_open_jobs" : "10",
+        "ml.enabled" : "true"
+      },
       "http" : {
-        "bound_address" : "inet[/127.0.0.1:9200]",
-        "publish_address" : "inet[/127.0.0.1:9200]",
+        "bound_address" : [
+          "0.0.0.0:9200"
+        ],
+        "publish_address" : "127.0.0.1:9200",
         "max_content_length_in_bytes" : 104857600
       }
     }
@@ -154,7 +169,7 @@ $ curl -s -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
 }
 ```
 
-You can see that the `http_address` field contains the `IP:port` combination of the node. If you can curl this address from the server that Elastic runs on, there shouldn't be any connection problems.
+You can see that the `publish_address` field contains the `IP:port` combination of the node. If you can curl this address from the server that Elastic runs on, there shouldn't be any connection problems.
 
 If you've turned sniffing off and you still can't connect to Elasticsearch, verify that you have `http://` as part of your URL. Using something like `localhost:9200` won't work, you need `http://localhost:9200`.
 
