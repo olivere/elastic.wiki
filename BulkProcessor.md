@@ -14,7 +14,7 @@ if err != nil { ... }
 service := client.BulkProcessor().Name("MyBackgroundWorker-1")
 ```
 
-The service is responsible for setting up and starting the bulk processor. In the example above, we set just one property: The name of the bulk processor to be created. There are some other parameters you can use, e.g. the number of workers or tresholds that describe when a list of bulk requests will be committed ([see below](/olivere/elastic/wiki/BulkProcessor#list-of-options) for a complete list). The service is basically a builder pattern.
+The service is responsible for setting up and starting the bulk processor. In the example above, we set just one property: The name of the bulk processor to be created. There are some other parameters you can use, e.g. the number of workers or thresholds that describe when a list of bulk requests will be committed ([see below](/olivere/elastic/wiki/BulkProcessor#list-of-options) for a complete list). The service is basically a builder pattern.
 
 To finally have a started bulk processor you can send bulk requests to, use the `Do` method of the service. With other services, the `Do` methods executes a request. With the Bulk Processor service, it starts a Bulk Processor. Here's a typical example:
 
