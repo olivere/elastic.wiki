@@ -2,11 +2,12 @@ The `Delete` service removes a document from an index.
 
 ```go
 // Delete tweet with specified ID
+ctx := context.Background()
 res, err := client.Delete().
     Index("twitter").
     Type("tweet").
     Id("1").
-    Do()
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
