@@ -7,10 +7,10 @@ import (
 	"encoding/json"
 	"io"
 
+	"github.com/olivere/elastic"
 	"golang.org/x/net/context"
 	"golang.org/x/sync/errgroup"
 	"gopkg.in/cheggaaa/pb.v1"
-	"gopkg.in/olivere/elastic.v3"
 )
 
 type Product struct {
@@ -48,10 +48,11 @@ func main() {
 	// Let's go.
 
 	// 1st goroutine sends individual hits to channel.
-	hits := make(chan json.RawMessage)
+	resultsChannel := make(chan elastic.SearchResult)
+	hitsChannel := make(chan json.RawMessage)
 	g, ctx := errgroup.WithContext(context.Background())
 	g.Go(func() error {
-		defer close(hits)
+		defer close(hitsChannel)
 		// Initialize scroller. Just don't call Do yet.
 		scroll := client.Scroll("warehouse").Type("product").Size(100)
 		for {
@@ -63,15 +64,28 @@ func main() {
 				return err // something went wrong
 			}
 
-			// Send the hits to the hits channel
+			// Send results to the result channel at once so that it won't block the next scroll request
+			select {
+			case resultsChannel <- *results:
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+		}
+		return nil
+	})
+
+	// Send hit once by once to hit channel
+	g.Go(func() error {
+		for results := range resultsChannel {
 			for _, hit := range results.Hits.Hits {
 				select {
-				case hits <- *hit.Source:
+				case hitsChannel <- *hit.Source:
 				case <-ctx.Done():
 					return ctx.Err()
 				}
 			}
 		}
+
 		return nil
 	})
 
@@ -80,7 +94,7 @@ func main() {
 	// If you want, setup a number of goroutines handling deserialization in parallel.
 	for i := 0; i < 10; i++ {
 		g.Go(func() error {
-			for hit := range hits {
+			for hit := range hitsChannel {
 				// Deserialize
 				var p Product
 				err := json.Unmarshal(hit, &p)
