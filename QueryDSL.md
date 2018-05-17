@@ -11,19 +11,31 @@ src, err := query.Source()
 if err != nil {
   panic(err)
 }
-data, err := json.Marshal(src)
+data, err := json.MarshalIndent(src, "", "  ")
 if err != nil {
   panic(err)
 }
-s := string(data)
-fmt.Println(s)
+fmt.Println(string(data))
 // Output:
-// {"bool":{"filter":{"term":{"account":1}},"must":{"term":{"user":"olivere"}}}}
+// {
+//   "bool": {
+//     "filter": {
+//       "term": {
+//         "account": 1
+//       }
+//     },
+//     "must": {
+//       "term": {
+//         "user": "olivere"
+//       }
+//     }
+//   }
+// }
 ```
 
 If you have a complex query, here are some tips for getting it to work in Elastic.
 
-1. Create and test your query with e.g. [Sense](https://www.elastic.co/guide/en/sense/current/index.html) and tweak it until it works fine for you.
+1. Create and test your query with e.g. [Kibana Console](https://www.elastic.co/guide/en/kibana/current/console-kibana.html) and tweak it until it works fine for you.
 2. Construct the query from the inside out. Use e.g. builders to set up your queries via Go funcs (see below for an example).
 3. If you are unsure how to construct a specific query or aggregation in Elastic, look up the tests. They serve not only for tests but also for documentation purposes.
 
@@ -37,7 +49,7 @@ import (
 	"fmt"
 	"strings"
 
-	"gopkg.in/olivere/elastic.v3"
+	"github.com/olivere/elastic"
 )
 
 func main() {
@@ -127,7 +139,7 @@ func (f *Finder) Find(client *elastic.Client) (FinderResponse, error) {
 	var resp FinderResponse
 
 	// Create service and use query, aggregations, sort, filter, pagination funcs
-	search := client.Search().Index("hollywood").Type("film")
+	search := client.Search().Index("films").Type("_doc")
 	search = f.query(search)
 	search = f.aggs(search)
 	search = f.sorting(search)
