@@ -17,6 +17,7 @@ Elastic comes with the following configuration settings:
 * `SetTraceLog(*log.Logger)` sets the logger to use for printing HTTP requests and responses (default is nil). This is useful for debugging what's going on on the wire.
 * `SetRequiredPlugins(plugins ...string)` sets the list of plugins that need to be registered. Elastic will try to find them on startup. If one of them is not found, you will get an error of kind `elastic.ErrPluginNotFound` at startup time.
 * `SetRetrier(...)` sets the Retry strategy for handling failed requests. See [Retry and Backoff](/olivere/elastic/wiki/Retrier-and-Backoff) for details.
+* `SetGzip(enabled bool)` enables or disables compression on the request side. It is disabled by default.
 
 Here's a full example of configuring a new client:
 
