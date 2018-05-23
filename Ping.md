@@ -24,10 +24,10 @@ The reason for this special behavior are as follows: First, you typically use `P
 
 Anyway, just specify a URL with your Ping and you should be fine. :-)
 
-As this is probably the no. 1 question asked via GitHub issues, the behavior of [`Ping` has changed in elastic v3](https://godoc.org/gopkg.in/olivere/elastic.v3#Client.Ping). In v3, you always have to specify the URL of the server you want to Ping in the `PingService`:
+As this is probably the no. 1 question asked via GitHub issues, the behavior of [`Ping` has changed in elastic v3](https://godoc.org/gopkg.in/olivere/elastic.v3#Client.Ping). In v3 and later, you always have to specify the URL of the server you want to Ping in the `PingService`:
 
 ```go
-// Always specify the URL with elastic.v3
+// Always specify the URL with elastic.v3 or later
 info, code, err := client.Ping("<es-node-url>").Do(ctx)
 ...
 ```
