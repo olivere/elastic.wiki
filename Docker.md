@@ -19,16 +19,3 @@ For convenience, I've [created a repository](https://github.com/olivere/elastic-
 # Running Elasticsearch in Docker
 
 The repository has a list of scripts that you can use to run Elasticsearch in e.g. Docker for Mac (other untested). E.g. Elastic version 5 comes with [`./run-es.sh`](https://github.com/olivere/elastic/blob/release-branch.v5/run-es.sh) which starts the current version of Elasticsearch 5.x. Please review these files and settings if you run into trouble with Docker and Elasticsearch.
-
-# Reports from a user
-
-Here's a step-by-step guide from a user that got it to work on a Mac ([#57](/olivere/elastic/issues/57)):
-
-1. If you're using Boot2Docker, get the ip address of the virtual machine (`boot2docker ip`). If you are not using Boot2Docker, get the IP address of the machine running the Docker daemon.
-2. Grab an elasticsearch.yml config from the [Elasticsearch release archive](https://www.elastic.co/downloads/elasticsearch).
-3. Update the config file to set `network.publish_host` to the IP address from step one.
-4. Start an [Elasticsearch container](https://registry.hub.docker.com/u/library/elasticsearch/) using your custom config file by mounting the directory containing the config file:
-`docker run -d -v "$PWD/config":/usr/share/elasticsearch/config elasticsearch`
-5. Verify that `publish_address` is the IP address from step one when you run
-`curl -XGET http://<IPAddress>:9200/_nodes/http?pretty`. The publish address also gets printed in the log file when starting up Elasticsearch.
-
