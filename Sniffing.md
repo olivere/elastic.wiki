@@ -5,7 +5,7 @@ The sniffing process starts in the background when you create a new client with 
 Here's what the Cluster Nodes Info API of Elasticsearch returns when successful (newer versions of Elasticsearch look slightly different):
 
 ```sh
-$ curl -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=1'
+$ curl -XGET 'http://127.0.0.1:9200/_nodes/http?pretty=true'
 {
   "cluster_name" : "elasticsearch",
   "nodes" : {
