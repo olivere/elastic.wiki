@@ -160,7 +160,7 @@ if err != nil { ... }
 // ... Do some work here ...
 
 // Get a snapshot of stats (always blank if not enabled--see above)
-stats = p.Stats()
+stats := p.Stats()
 
 fmt.Printf("Number of times flush has been invoked: %d\n", stats.Flushed)
 fmt.Printf("Number of times workers committed reqs: %d\n", stats.Committed)
@@ -172,7 +172,7 @@ fmt.Printf("Number of requests reported as failed : %d\n", stats.Failed)
 
 for i, w := range stats.Workers {
   fmt.Printf("Worker %d: Number of requests queued: %d\n", i, w.Queued)
-  fmt.Printf("           Last response time       : %v\n", i, w.LastDuration)
+  fmt.Printf("           Last response time       : %v\n", w.LastDuration)
 }
 ```
 
