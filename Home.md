@@ -17,7 +17,7 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Retrier and Backoff](/olivere/elastic/wiki/Retrier-and-Backoff)
   * [Decoder](/olivere/elastic/wiki/Decoder)
   * [HTTP Transport](/olivere/elastic/wiki/HttpTransport), e.g. for authentication
-  * [Tracing](/olivere/elastic/wiki/Tracing), e.g. with [OpenTracing](http://opentracing.io/)
+  * [Tracing](/olivere/elastic/wiki/Tracing), e.g. with [OpenTracing](http://opentracing.io/) and [OpenCensus](https://opencensus.io/)
 * [Errors](/olivere/elastic/wiki/Errors)
   * [Connection errors](/olivere/elastic/wiki/Connection-Errors)
 * [Services](/olivere/elastic/wiki/Services)
