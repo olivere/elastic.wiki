@@ -1,4 +1,4 @@
-There is the [`github.com/olivere/elastic/aws/...`](https://github.com/olivere/elastic/tree/release-branch.v6/aws) subpackage for using Elastic with AWS Elasticsearchservice. You should probably use the v4 signer from the official AWS SDK for Go, which is implemented in [`github.com/olivere/elastic/aws/v4`](https://github.com/olivere/elastic/tree/release-branch.v6/aws/v4). Find an example of connecting to an AWS domain in [`github.com/olivere/elastic/recipes/aws-connect-v4`](https://github.com/olivere/elastic/tree/release-branch.v6/recipes/aws-connect-v4).
+There is the [`github.com/olivere/elastic/aws/...`](https://github.com/olivere/elastic/tree/release-branch.v6/aws) subpackage for using Elastic with AWS Elasticsearchservice. You should probably use the v4 signer from the official [AWS SDK for Go](https://github.com/aws/aws-sdk-go), which is implemented in [`github.com/olivere/elastic/aws/v4`](https://github.com/olivere/elastic/tree/release-branch.v6/aws/v4). Find an example of connecting to an AWS domain in [`github.com/olivere/elastic/recipes/aws-connect-v4`](https://github.com/olivere/elastic/tree/release-branch.v6/recipes/aws-connect-v4).
 
 # Old Docs
 
