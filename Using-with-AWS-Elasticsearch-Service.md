@@ -1,3 +1,7 @@
+There is the [`github.com/olivere/elastic/aws/...`](https://github.com/olivere/elastic/tree/release-branch.v6/aws) subpackage for using Elastic with AWS Elasticsearchservice. You should probably use the v4 signer from the official AWS SDK for Go, which is implemented in [`github.com/olivere/elastic/aws/v4`](https://github.com/olivere/elastic/tree/release-branch.v6/aws/v4). Find an example of connecting to an AWS domain in [`github.com/olivere/elastic/recipes/aws-connect-v4`](https://github.com/olivere/elastic/tree/release-branch.v6/recipes/aws-connect-v4).
+
+# Old Docs
+
 When creating an Elastic client, you can [specify an `*http.Client` to use](https://github.com/olivere/elastic/wiki/HttpTransport) instead of the default client.
 
 Since the release of **v1.2.0** of the [AWS SDK for Go](https://github.com/aws/aws-sdk-go) (June 23rd, 2016), signing generic `*http.Request` instances has become much easier. A [wrapper for standard Go `*http.Client` instances](https://github.com/sha1sum/aws_signing_client) has been written that allows outgoing requests to Amazon Elasticsearch Service (or any other service) to be signed before the request is sent.
