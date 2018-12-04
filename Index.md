@@ -1,7 +1,7 @@
 The `Index` service adds a document to an index.
 
 ```go
-type tweet struct {
+type Tweet struct {
 	User     string        `json:"user"`
 	Message  string        `json:"message"`
 	Retweets int           `json:"retweets"`
