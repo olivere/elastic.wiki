@@ -47,7 +47,7 @@ if bulkRequest.NumberOfActions() != 0 {
 // Bulk response contains valuable information about the outcome, 
 // e.g. which requests have failed etc.
 
-// Indexed returns information abount indexed documents
+// Indexed returns information about indexed documents
 indexed := bulkResponse.Indexed()
 if len(indexed) != 1 {
   // ...
