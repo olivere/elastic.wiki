@@ -41,7 +41,7 @@ Elastic 7.0 targets Elasticsearch 7.0 and later. Elasticsearch 7.0.0 was [releas
 
 Here is the list of [breaking changes in Elasticsearch 7.0](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/breaking-changes-7.0.html). The most prominent change is the [removal of types](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/removal-of-types.html).
 
-Notice that Elastic 7.0 supports [Go modules](https://github.com/golang/go/wiki/Modules) and you need to use an import path of `github.com/olivere/elastic/v7`.
+Notice that Elastic 7.0 supports [Go modules](https://github.com/golang/go/wiki/Modules) and you need to use an import path of `github.com/olivere/elastic/v7`. Elastic 7.0 also requires a Go version of 1.10.3 or later (all versions of Go that support Go modules).
 
 ### Version 6.0
 
