@@ -8,7 +8,7 @@ This page is meant to be a guideline about changes in the API as we move along f
 
 ## Versions
 
-**Notice that the master branch in Elastic is defunct! Development on the different versions happens on branches that follow the `release-branch.v<X>` pattern, where `<X>` is the current version of Elastic (`release-branch.v6` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [github.com/olivere/elastic](https://github.com/olivere/elastic) (for v6 and v7) and [gopkg.in](https://gopkg.in) (for v1-v5).**
+**Notice that the master branch in Elastic is defunct! Development on the different versions happens on branches that follow the `release-branch.v<X>` pattern, where `<X>` is the current version of Elastic (`release-branch.v7` at the time of writing this). If you want to use stable versions of Elastic, use the packages released via [github.com/olivere/elastic](https://github.com/olivere/elastic) (for v6 and v7) and [gopkg.in](https://gopkg.in) (for v1-v5).**
 
 Here's the version matrix:
 
