@@ -14,6 +14,7 @@ Here's the version matrix:
 
 Elasticsearch version | Elastic version | Package URL
 ----------------------|-----------------|------------
+7.x                   | 7.0             | [`github.com/olivere/elastic/v7`](https://github.com/olivere/elastic) ([source](https://github.com/olivere/elastic/tree/release-branch.v7) [doc](http://godoc.org/github.com/olivere/elastic))
 6.x                   | 6.0             | [`github.com/olivere/elastic`](https://github.com/olivere/elastic) ([source](https://github.com/olivere/elastic/tree/release-branch.v6) [doc](http://godoc.org/github.com/olivere/elastic))
 5.x                   | 5.0             | [`gopkg.in/olivere/elastic.v5`](https://gopkg.in/olivere/elastic.v5) ([source](https://github.com/olivere/elastic/tree/release-branch.v5) [doc](http://godoc.org/gopkg.in/olivere/elastic.v5))
 2.x                   | 3.0             | [`gopkg.in/olivere/elastic.v3`](https://gopkg.in/olivere/elastic.v3) ([source](https://github.com/olivere/elastic/tree/release-branch.v3) [doc](http://godoc.org/gopkg.in/olivere/elastic.v3))
@@ -33,6 +34,12 @@ Then you use it via the following import path:
 ```go
 import "gopkg.in/olivere/elastic.v2"
 ```
+
+### Version 7.0
+
+Elastic 7.0 targets Elasticsearch 7.0 and later. Elasticsearch 7.0.0 was [released on 10th April 2019](https://www.elastic.co/blog/elastic-stack-7-0-0-released).
+
+Here is the list of [breaking changes in Elasticsearch 7.0](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/breaking-changes-7.0.html). The most prominent change is the [removal of types](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/removal-of-types.html).
 
 ### Version 6.0
 
