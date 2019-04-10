@@ -36,6 +36,9 @@ import (
 
   // Use this for Elasticsearch 6.x:
   "github.com/olivere/elastic"
+
+  // Use this for Elasticsearch 7.x:
+  "github.com/olivere/elastic/v7"
 )
 
 ...
