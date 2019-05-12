@@ -33,9 +33,18 @@ func newElasticClient(creds *credentials.Credentials) (*elastic.Client, error) {
 }
 ```
 
-## Sniffing
+## Sniffing & Health checks
 
-AWS Elasticsearch Service occasionally does not return the node details needed by Elastic for [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) purposes. You can try leaving sniffing enabled, but if you find that connection errors are cropping up unexpectedly upon client creation, you may want to disable it. [Health checks for the cluster](https://github.com/olivere/elastic/wiki/Healthcheck) should still operate as normal.
+From our experience, you should simply disable [sniffing](https://github.com/olivere/elastic/wiki/Sniffing) and [health checks](https://github.com/olivere/elastic/wiki/Healthcheck) when using AWS Elasticsearch Service as it will do load-balancing on the server-side. Here's an example code of how this could be done:
+
+```
+client, err := elastic.NewClient(
+  elastic.SetURL("..."),
+  elastic.SetSniff(false),
+  elastic. SetHealthcheck(false),
+  ...
+)
+```
 
 # Alternatives
 
