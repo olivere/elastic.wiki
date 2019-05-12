@@ -41,7 +41,7 @@ From our experience, you should simply disable [sniffing](https://github.com/oli
 client, err := elastic.NewClient(
   elastic.SetURL("..."),
   elastic.SetSniff(false),
-  elastic. SetHealthcheck(false),
+  elastic.SetHealthcheck(false),
   ...
 )
 ```
