@@ -27,7 +27,6 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Add a document to an index](/olivere/elastic/wiki/Index)
   * [Get document from an index](/olivere/elastic/wiki/Get)
   * [Delete a document from an index](/olivere/elastic/wiki/Delete)
-  * [Count number of documents in an index](/olivere/elastic/wiki/DocCount)
   * [Search for documents](/olivere/elastic/wiki/Search)
   * [Scroll in parallel](/olivere/elastic/wiki/ScrollParallel)
   * [Bulk indexing](/olivere/elastic/wiki/BulkIndex)
