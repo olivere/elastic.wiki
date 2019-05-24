@@ -13,6 +13,8 @@ client, err := elastic.NewClient(
 )
 ```
 
+## Compression
+
 We also advise users to turn off compression, e.g. gzip. We're not exactly sure why but that seems to confuse the AWS Elasticsearch service.
 
 # Old Docs
