@@ -13,6 +13,8 @@ client, err := elastic.NewClient(
 )
 ```
 
+We also advise users to turn off compression, e.g. gzip. We're not exactly sure why but that seems to confuse the AWS Elasticsearch service.
+
 # Old Docs
 
 When creating an Elastic client, you can [specify an `*http.Client` to use](https://github.com/olivere/elastic/wiki/HttpTransport) instead of the default client.
