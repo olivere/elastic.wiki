@@ -8,18 +8,16 @@ mapping := `{
 		"number_of_replicas":0
 	},
 	"mappings":{
-		"tweet":{
-			"properties":{
-				"tags":{
-					"type":"keyword"
-				},
-				"location":{
-					"type":"geo_point"
-				},
-				"suggest_field":{
-					"type":"completion",
-					"payloads":true
-				}
+		"properties":{
+			"tags":{
+				"type":"keyword"
+			},
+			"location":{
+				"type":"geo_point"
+			},
+			"suggest_field":{
+				"type":"completion",
+				"payloads":true
 			}
 		}
 	}
