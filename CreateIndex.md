@@ -1,4 +1,4 @@
-The `CreateIndex` will create a new index.
+The `CreateIndex` will create a new index (with Elasticsearch 7.x or later).
 
 ```go
 // Create a new index.
