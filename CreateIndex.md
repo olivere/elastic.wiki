@@ -11,7 +11,7 @@ mapping := `{
 		"tweet":{
 			"properties":{
 				"tags":{
-					"type":"string"
+					"type":"keyword"
 				},
 				"location":{
 					"type":"geo_point"
