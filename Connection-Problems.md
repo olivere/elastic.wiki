@@ -4,11 +4,20 @@ You can provide one or more URLs to `NewClient(...)` that Elastic will use to co
 
 ## Do you use the right version of Elastic?
 
-Elastic comes in different versions: E.g. there is one for Elasticsearch 1.x, one for Elasticsearch 2.x, one for Elasticsearch 5.x and another for Elasticsearch 6.x. You need to use the right combination of Elastic and Elasticsearch.
+Elastic comes in different versions: E.g. there is one for Elasticsearch 1.x, one for Elasticsearch 2.x, one for Elasticsearch 5.x, Elasticsearch 6.x and another for Elasticsearch 7.x. You need to use the right combination of Elastic and Elasticsearch.
+
+### Elasticsearch 7.x
+
+If you have Elasticsearch 7.x (e.g. 7.3.0) installed, you must use Elastic version 7. Also notice that Elastic version 7 uses [Go modules](https://github.com/golang/go/wiki/Modules) exclusively. Not all dependency managers support Go modules yet, so your mileage may vary.
+
+Anyway, here's what you need to do:
+
+1. `go get github.com/olivere/elastic/v7`
+2. Use `"github.com/olivere/elastic/v7"` as your import path.
 
 ### Elasticsearch 6.x
 
-If you have Elasticsearch 6.x (e.g. 6.2.1) installed, you must use Elastic version 6. Here's what you need to do:
+If you have Elasticsearch 6.x (e.g. 6.8.2) installed, you must use Elastic version 6. Here's what you need to do:
 
 1. `go get github.com/olivere/elastic`
 2. Use `"github.com/olivere/elastic"` as your import path.
