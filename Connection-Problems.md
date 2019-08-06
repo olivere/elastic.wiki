@@ -15,6 +15,25 @@ Anyway, here's what you need to do:
 1. `go get github.com/olivere/elastic/v7`
 2. Use `"github.com/olivere/elastic/v7"` as your import path.
 
+```go
+// Create a client for Elasticsearch 7.x
+
+import (
+  "net/http"
+
+  "github.com/olivere/elastic/v7"
+)
+
+...
+// Create a client
+client, err := elastic.NewClient()
+if err != nil {
+  // Handle error
+  panic(err)
+}
+...
+```
+
 ### Elasticsearch 6.x
 
 If you have Elasticsearch 6.x (e.g. 6.8.2) installed, you must use Elastic version 6. Here's what you need to do:
