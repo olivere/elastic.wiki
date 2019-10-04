@@ -18,6 +18,7 @@ Elastic comes with the following configuration settings:
 * `SetRequiredPlugins(plugins ...string)` sets the list of plugins that need to be registered. Elastic will try to find them on startup. If one of them is not found, you will get an error of kind `elastic.ErrPluginNotFound` at startup time.
 * `SetRetrier(...)` sets the Retry strategy for handling failed requests. See [Retry and Backoff](/olivere/elastic/wiki/Retrier-and-Backoff) for details.
 * `SetGzip(bool)` enables or disables compression on the request side. It is disabled by default.
+* `SetHeaders(http.Header{...})` (7.0.7 or later) specifies a list of HTTP headers to be sent on every invocation of `Client.PerformRequest`. Notice that request-level HTTP headers have preference over client-level HTTP headers.
 
 Here's a full example of configuring a new client:
 
@@ -34,5 +35,9 @@ client, err := elastic.NewClient(
   elastic.SetRetrier(NewCustomRetrier()),
   elastic.SetGzip(true),
   elastic.SetErrorLog(log.New(os.Stderr, "ELASTIC ", log.LstdFlags)),
-  elastic.SetInfoLog(log.New(os.Stdout, "", log.LstdFlags)))
+  elastic.SetInfoLog(log.New(os.Stdout, "", log.LstdFlags)),
+  elastic.SetHeaders(http.Header{
+    "X-Caller-Id": []string{"..."},
+  }),
+)
 ```
