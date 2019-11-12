@@ -36,8 +36,8 @@ for _, item := range searchResult.Each(reflect.TypeOf(ttyp)) {
 fmt.Printf("Found a total of %d tweets\n", searchResult.TotalHits())
 
 // Here's how you iterate through the search results with full control over each step.
-if searchResult.Hits.TotalHits > 0 {
-    fmt.Printf("Found a total of %d tweets\n", searchResult.Hits.TotalHits)
+if searchResult.Hits.TotalHits.Value > 0 {
+    fmt.Printf("Found a total of %d tweets\n", searchResult.Hits.TotalHits.Value)
 
     // Iterate through results
     for _, hit := range searchResult.Hits.Hits {
