@@ -45,7 +45,7 @@ if searchResult.Hits.TotalHits.Value > 0 {
 
         // Deserialize hit.Source into a Tweet (could also be just a map[string]interface{}).
         var t Tweet
-        err := json.Unmarshal(*hit.Source, &t)
+        err := json.Unmarshal(hit.Source, &t)
         if err != nil {
             // Deserialization failed
         }
