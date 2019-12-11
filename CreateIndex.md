@@ -16,8 +16,7 @@ mapping := `{
 				"type":"geo_point"
 			},
 			"suggest_field":{
-				"type":"completion",
-				"payloads":true
+				"type":"completion"
 			}
 		}
 	}
