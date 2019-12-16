@@ -20,7 +20,7 @@ put1, err := client.Index().
     Type("tweet").
     Id("1").
     BodyJson(tweet1).
-    DoC(ctx)
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
@@ -34,7 +34,7 @@ put2, err := client.Index().
     Type("tweet").
     Id("2").
     BodyString(tweet2).
-    DoC(ctx)
+    Do(ctx)
 if err != nil {
     // Handle error
     panic(err)
