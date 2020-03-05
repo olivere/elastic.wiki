@@ -3,7 +3,7 @@ The `Update` service allows you to update documents.
 ```go
 // Update a tweet by the update API of Elasticsearch.
 // We just increment the number of retweets.
-ctx := context.Background()
+ctx := context.Background() 
 update, err := client.Update().Index("twitter").Type("tweet").Id("1").
     Script("ctx._source.retweets += num").
     ScriptParams(map[string]interface{}{"num": 1}).
