@@ -43,5 +43,5 @@ If you find any issues, [please report them](/olivere/elastic/issues). Thank you
   * [Listing all indices](/olivere/elastic/wiki/IndexNames)
   * [Listing all indices of an alias](/olivere/elastic/wiki/Listing-all-indices-of-an-alias)
   * [Programmatically determining Elasticsearch version](/olivere/elastic/wiki/ElasticsearchVersion)
-  * [Mocking the client](/olivere/elastic/wiki/Mocking)
+  * [Testing](/olivere/elastic/wiki/Testing)
 
