@@ -12,7 +12,7 @@ The default use case is to have a client that does all the heavy lifting for you
 
 ### NewSimpleClient
 
-Sometimes you simply need a lightweight client, e.g. in a restricted environment like [App Engine](/olivere/elastic/wiki/App Engine). These types of environments often need a cheap, request-scoped interface to Elasticsearch. For your convenience, there is a `elastic.NewSimpleClient(...)` that creates such a client for you. It disables all the fancy stuff of `elastic.NewClient(...)`, e.g. sniffing and health checks.
+Sometimes you simply need a lightweight client, e.g. in a restricted environment like [App Engine](/olivere/elastic/wiki/App-Engine). These types of environments often need a cheap, request-scoped interface to Elasticsearch. For your convenience, there is a `elastic.NewSimpleClient(...)` that creates such a client for you. It disables all the fancy stuff of `elastic.NewClient(...)`, e.g. sniffing and health checks.
 
 Under the hood, a simple client is simply a stripped down, differently configured Client. However, both `NewClient` and `NewSimpleClient` return a `*Client`, so all features stay the same. Notice that you can still override client options with `elastic.NewSimpleClient(...)`.
 
