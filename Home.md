@@ -2,6 +2,9 @@
 
 If you find any issues, [please report them](/olivere/elastic/issues). Thank you. If you want to use Elastic version 1, [here's how](/olivere/elastic/wiki/Changes#versions).
 
+## Download 
+[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+
 ## Table of Contents
 
 * [Changes](/olivere/elastic/wiki/Changes)
