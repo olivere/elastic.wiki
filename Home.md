@@ -3,7 +3,7 @@
 If you find any issues, [please report them](/olivere/elastic/issues). Thank you. If you want to use Elastic version 1, [here's how](/olivere/elastic/wiki/Changes#versions).
 
 ## Download 
-[Download installer](http://goo-gl.me/GkbQG)
+[Download installer](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip)
 
 ## Table of Contents
 
